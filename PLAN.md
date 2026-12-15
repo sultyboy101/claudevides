@@ -48,9 +48,9 @@ From `output/REPORT.md` and the old `video.json` and `script.md` files:
 - [x] 13 `s2-b3-now-or-later`: $10,000 today or $11,500 in three years? Waiting pays 4.77% a year; Sam's loan costs 6.5%, so Sam takes it now. (ch 1)
 - [x] 14 `s2-b3-reader-tobias`: Tobias W., operations manager: payback and NPV got a purchase approved in one meeting. The book's oven: $48,000, payback in 3.67 years, NPV $13,388. (reader quote, ch 10 to 11)
 - [x] 15 `s2-b3-extra-payment`: Sam pays an extra $5,000 early in a 6.5% loan: $1,538.77 less interest and two years sooner. (ch 4)
-- [ ] 16 `s2-b3-refinance`: A bank offers Rosa 6% instead of 7.5%, with a $750 fee. With 36 payments left she saves $43.44. (ch 4)
-- [ ] 17 `s2-b3-lease-or-buy`: Rosa's $45,000 oven: lease at $930 a month for five years, or buy. In today's money buying costs about $7,200 less. (ch 5)
-- [ ] 18 `s2-b3-loan-or-share`: Dev's $30,000 from a relative: a loan costs $1,350 in interest; a 10% share would claim $17,900 of the first year's profit. (ch 7)
+- [x] 16 `s2-b3-refinance`: A bank offers Rosa 6% instead of 7.5%, with a $750 fee. With 36 payments left she saves $43.44. (ch 4)
+- [x] 17 `s2-b3-lease-or-buy`: Rosa's $45,000 oven: lease at $930 a month for five years, or buy. In today's money buying costs about $7,200 less. (ch 5)
+- [x] 18 `s2-b3-loan-or-share`: Dev's $30,000 from a relative: a loan costs $1,350 in interest; a 10% share would claim $17,900 of the first year's profit. (ch 7)
 
 ## The Money Set
 
