@@ -92,7 +92,7 @@ The set: 800+ pages, 45 chapters, 15 worksheets. Meant to be read in order: read
 
 | Objection | Response |
 |---|---|
-| "I can find this free online." | The set puts it in order, with worked examples and 15 worksheets to apply it to your own numbers. 14-day money-back guarantee if it doesn't help. |
+| "I can find this free online." | The set puts it in order, with worked examples and 15 fill-in worksheets for your own numbers. 14-day money-back guarantee if it doesn't help. |
 | "I don't have time to read 800 pages." | Each book stands alone at $40. Start with the one that matches the mistake that hurt you. |
 | "Is this for accountants?" | It is written for owners, managers, people starting a business and students, in plain words with worked examples. |
 
@@ -121,7 +121,7 @@ The set: 800+ pages, 45 chapters, 15 worksheets. Meant to be read in order: read
 |---|---|
 | Markup | Profit as a share of cost ($40 on a $100 cost is 40%) |
 | Margin | Profit as a share of price ($40 on a $140 price is 28.6%) |
-| Add-on rate | A loan rate charged on the full amount for the whole term; its true (effective annual) rate is higher |
+| Add-on rate | A quoted loan rate whose true (effective annual) rate is higher: 5% add-on was 9.55% in the Book 3 example |
 | The Money Set | All three books together, $90 |
 
 ## Brand Values

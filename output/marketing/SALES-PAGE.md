@@ -12,7 +12,7 @@ One page, one action: buy The Money Set. Single books are offered lower down for
 
 **Headline:** The money side of a small business, made clear
 
-**Subheadline:** Three books, read in order: read the numbers, earn money, grow it. Worked examples follow small businesses step by step, and 15 worksheets let you run the same math on your own numbers.
+**Subheadline:** Three books, read in order: read the numbers, earn money, grow it. Worked examples follow small businesses step by step, and 15 fill-in worksheets are there for your own numbers.
 
 **Button:** Get The Money Set for $90
 

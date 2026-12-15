@@ -37,7 +37,7 @@ The books are meant to be read in order:
 
 If one mistake is costing you right now, start with the book that covers it. Each book stands on its own.
 
-Every book has 5 fill-in worksheets. They're the fastest way to turn a chapter into a change in your own business. Over the next two weeks we'll send three short emails, each with one worksheet worth doing first.
+Every book has 5 fill-in worksheets for your own numbers. Over the next two weeks we'll send three short emails, each with one check worth running on your own business first.
 
 Margin & Model
 
@@ -65,7 +65,7 @@ Try it on one of your own products today:
 2. Divide the profit by the selling price. That's your margin.
 3. Compare it with the percentage you add to your costs.
 
-If the two numbers are further apart than you expected, start Book 2, Pricing & Profit Made Clear. Its worksheets walk you through setting a price from the margin you want.
+If the two numbers are further apart than you expected, start Book 2, Pricing & Profit Made Clear. It works through markup and margin step by step, and has 5 fill-in worksheets for your own numbers.
 
 Margin & Model
 
@@ -93,7 +93,7 @@ That's how a business can make a profit and still run out of cash.
 
 This week, take your last month of sales and mark the day each customer actually paid. Then mark the days your bills and loan payments went out. The weeks where money left before it came in are the ones to plan for.
 
-Book 1, Business Finance & Cash Flow Made Clear, works through this step by step, and its worksheets help you map your own cash timing.
+Book 1, Business Finance & Cash Flow Made Clear, works through this step by step, and has 5 fill-in worksheets for your own numbers.
 
 Margin & Model
 
@@ -117,7 +117,7 @@ The online loan costs $2,083.33 a month, $125,000 in all. Its true rate, the eff
 
 Add-on rates can do this. In a shorter example, 6.9% add-on on $50,000 over 5 years is a true rate of about 12.3%, close to double.
 
-If you have a loan offer in front of you, or expect one this year, read Book 3, Business Funding & Returns Made Clear, before you sign. Its worksheets help you put offers side by side on their true rates.
+If you have a loan offer in front of you, or expect one this year, read Book 3, Business Funding & Returns Made Clear, before you sign. It covers loans and their true cost, and has 5 fill-in worksheets for your own numbers.
 
 Margin & Model
 
