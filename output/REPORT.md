@@ -52,6 +52,18 @@ Run it against `loan-cost-9x16.mp4`, which has the strongest visual twist: the c
 - **1:1 versions of the hook variants and 30-second versions** were not made. PROMPT.md asks for 1:1 versions of the main videos only; I also made them for add-on-rate and money-set.
 - Nothing was posted, uploaded, bought or signed up for, and no API keys were used.
 
+## Extra work: posting kit
+
+`output/marketing/POSTING-KIT.md` has what you need to post these videos:
+
+- which file goes on which platform
+- a two-week posting order
+- a caption, hashtags and a YouTube Shorts title for each topic
+- Meta and TikTok ad copy, checked against each platform's character limits
+- a four-step paid test plan, where each hypothesis names its metric and can be proven wrong
+
+It follows the ad-creative and social guides from your marketing skills, and it uses only the brief's facts.
+
 ## How to change or rebuild a video
 
 The sources for each video are in `videos/<slug>/`: `script.md` (the voiceover), `body.js` (the scenes) and `meta.json`. The shared look and end cards are in `videos/_brand/`.
