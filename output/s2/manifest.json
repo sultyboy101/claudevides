@@ -306,6 +306,23 @@
     "in_range": true
   },
   {
+    "name": "ms-free-chapter-9x16",
+    "slug": "s2-ms-free-chapter",
+    "title": "Read a chapter before you buy",
+    "product": "The Money Set",
+    "words": 79,
+    "script": "Not sure The Money Set is for you? Read a whole chapter first, free. It's chapter 11 of Book 1, Why Profitable Businesses Run Out of Cash, all 24 pages. It covers four common ways cash drains away: growing too fast, customers who pay slowly, too much inventory, and loan payments or big purchases. Then it lists the warning signs that show up months before the bank account runs dry. The link is on every book page at marginandmodel.com.",
+    "duration": 39.2,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.0,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
+  },
+  {
     "name": "ms-start-here-9x16",
     "slug": "s2-ms-start-here",
     "title": "Start with your own problem",
@@ -335,6 +352,23 @@
     "video": "h264",
     "audio": "aac",
     "lufs": -14.1,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
+  },
+  {
+    "name": "ms-three-questions-9x16",
+    "slug": "s2-ms-three-questions",
+    "title": "Three questions, three books",
+    "product": "The Money Set",
+    "words": 86,
+    "script": "Three money questions come up again and again in a small business. The Money Set gives each one a book. How much do I have to sell to cover my costs? Book 1 works out your break-even point, step by step. What does each product really cost me? Book 2 adds up every layer, so your price leaves a profit. Will this purchase pay for itself? Book 3 covers payback and net present value, in plain arithmetic. Three books, fifteen worksheets, and more than 800 pages.",
+    "duration": 38.3,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.0,
     "understood": 100,
     "verify": "passed",
     "in_range": true
