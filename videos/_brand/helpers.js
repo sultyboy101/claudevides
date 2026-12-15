@@ -100,7 +100,7 @@ function endBook(s, n) {
 function endSet(s) {
   s.camera([]);
   s.image('assets/logo.png', { x: CX, y: 330, w: 560, frame: 'none', radius: 0, shadow: false, at: -1 });
-  s.image('assets/money-set-mockup.jpg', { x: CX, y: 725, w: 600, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  s.image('assets/money-set-mockup.jpg', { x: CX, y: 712, w: 580, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
   serif(s, 'The Money Set: three PDF ebooks on the money side of a business', { x: CX, y: 1065, size: 42, align: 'center', weight: 600, at: 0.35 });
   head(s, '$90 for all three (save $30)', { y: 1150, size: 56, align: 'center', x: CX, at: 0.55 });
   serif(s, '14-day money-back guarantee\nInstant PDF download', { x: CX, y: 1275, size: 36, align: 'center', color: GREY, at: 0.75 });

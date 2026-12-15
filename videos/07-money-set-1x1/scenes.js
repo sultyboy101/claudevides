@@ -103,7 +103,7 @@ function endBook(s, n) {
 function endSet(s) {
   s.camera([]);
   s.image('assets/logo.png', { x: CX, y: 330, w: 560, frame: 'none', radius: 0, shadow: false, at: -1 });
-  s.image('assets/money-set-mockup.jpg', { x: CX, y: 725, w: 600, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  s.image('assets/money-set-mockup.jpg', { x: CX, y: 712, w: 580, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
   serif(s, 'The Money Set: three PDF ebooks on the money side of a business', { x: CX, y: 1065, size: 42, align: 'center', weight: 600, at: 0.35 });
   head(s, '$90 for all three (save $30)', { y: 1150, size: 56, align: 'center', x: CX, at: 0.55 });
   serif(s, '14-day money-back guarantee\nInstant PDF download', { x: CX, y: 1275, size: 36, align: 'center', color: GREY, at: 0.75 });
@@ -169,7 +169,7 @@ function squareStage(s) {
     const r = { ...o };
     if (typeof o.x === 'number') r.x = o.x + dx;
     if (typeof o.y === 'number') r.y = s.safe.y + (o.y - TOP) * k;
-    if (typeof o.size === 'number') r.size = o.size * k;
+    if (typeof o.size === 'number') r.size = Math.max(24, o.size * k);
     if (typeof o.w === 'number') r.w = o.w * k;
     if (o.box) r.box = { ...o.box, x: o.box.x + dx, y: s.safe.y + (o.box.y - TOP) * k, h: o.box.h * k };
     return r;

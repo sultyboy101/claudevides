@@ -16,6 +16,22 @@
   "verify": "passed"
  },
  {
+  "name": "markup-margin-15s-9x16",
+  "slug": "01-markup-vs-margin-15s",
+  "title": "Markup vs margin (15 s)",
+  "words": 22,
+  "script": "Add 40%. Keep 40%? On a $100 cost, you keep 28.6% of the $140 price. A true 40% margin needs about $166.67.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.0,
+  "understood": 100,
+  "music_db_under": 19,
+  "verify": "passed"
+ },
+ {
   "name": "markup-margin-1x1",
   "slug": "01-markup-vs-margin-1x1",
   "title": "Markup vs margin (1:1)",
@@ -93,6 +109,22 @@
   "lufs": -14.0,
   "understood": 100,
   "music_db_under": 17,
+  "verify": "passed"
+ },
+ {
+  "name": "profit-cash-15s-9x16",
+  "slug": "02-profit-vs-cash-15s",
+  "title": "Profit vs cash (15 s)",
+  "words": 28,
+  "script": "You made a profit. Where's the cash? A sale is profit the day you make it. If the customer pays 30 days later, your bills still don't wait.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.2,
+  "understood": 100,
+  "music_db_under": 16,
   "verify": "passed"
  },
  {
@@ -176,6 +208,22 @@
   "verify": "passed"
  },
  {
+  "name": "loan-cost-15s-9x16",
+  "slug": "03-just-5-percent-15s",
+  "title": "The just 5% loan (15 s)",
+  "words": 23,
+  "script": "Which of these loans is cheapest? On $100,000, the 5% loan costs $125,000. Its true rate is 9.55%, the highest of the three.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.1,
+  "understood": 100,
+  "music_db_under": 19,
+  "verify": "passed"
+ },
+ {
   "name": "loan-cost-1x1",
   "slug": "03-just-5-percent-1x1",
   "title": "The just 5% loan (1:1)",
@@ -256,6 +304,22 @@
   "verify": "passed"
  },
  {
+  "name": "add-on-rate-15s-9x16",
+  "slug": "04-add-on-rate-15s",
+  "title": "Add-on rates (15 s)",
+  "words": 19,
+  "script": "6.9% sounds cheap. Is it? On $50,000 over 5 years, the true rate is about 12.3%. Close to double.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.1,
+  "understood": 100,
+  "music_db_under": 18,
+  "verify": "passed"
+ },
+ {
   "name": "add-on-rate-1x1",
   "slug": "04-add-on-rate-1x1",
   "title": "Add-on rates (1:1)",
@@ -285,6 +349,22 @@
   "lufs": -14.0,
   "understood": 100,
   "music_db_under": 18,
+  "verify": "passed"
+ },
+ {
+  "name": "quote-simone-15s-9x16",
+  "slug": "05-quote-simone-15s",
+  "title": "Simone A.: 40% markup, 28.6% kept (15 s)",
+  "words": 25,
+  "script": "Simone A. added 40% to her costs for years. She thought she kept 40%. She kept 28.6%. That's a 28.6% margin. Book 2, page 38.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.0,
+  "understood": 100,
+  "music_db_under": 19,
   "verify": "passed"
  },
  {
@@ -368,6 +448,22 @@
   "verify": "passed"
  },
  {
+  "name": "quote-ingrid-15s-9x16",
+  "slug": "06-quote-ingrid-15s",
+  "title": "Ingrid L.: just 5% was 9.55% (15 s)",
+  "words": 26,
+  "script": "Ingrid L. was starting a business. Her loan was just 5%. It was really 9.55%. Find the true rate before you sign. Book 3, page 77.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.1,
+  "understood": 100,
+  "music_db_under": 17,
+  "verify": "passed"
+ },
+ {
   "name": "quote-ingrid-1x1",
   "slug": "06-quote-ingrid-1x1",
   "title": "Ingrid L.: just 5% was 9.55% (1:1)",
@@ -445,6 +541,22 @@
   "lufs": -14.1,
   "understood": 100,
   "music_db_under": 17,
+  "verify": "passed"
+ },
+ {
+  "name": "money-set-15s-9x16",
+  "slug": "07-money-set-15s",
+  "title": "The Money Set (15 s)",
+  "words": 28,
+  "script": "Pricing too low. Short of cash. A costly loan. The Money Set covers all three: read the numbers, earn money, grow it. 15 worksheets, all three for $90.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.1,
+  "understood": 100,
+  "music_db_under": 16,
   "verify": "passed"
  },
  {
