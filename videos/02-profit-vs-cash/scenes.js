@@ -31,20 +31,23 @@ const BOOKS = {
 
 // A flat, square rectangle, no shadow. grow: true grows it from the left edge.
 // stroke draws an ink outline (like the bars in the brand examples).
+// grow: 'up' grows it from the bottom edge instead.
 function rect(s, { x, y, w, h, color, at, out, grow = false, dur = 0.45, stroke = null, sw = 4, sfx = null }) {
   s.draw(
-    { at, out, outDur: 0.2, dur, enter: grow ? 'none' : 'fade', box: { x: x + w / 2, y: y + h / 2, w, h } },
+    { at, out, outDur: 0.2, dur: grow === 'up' ? Math.max(dur, 0.7) : dur, enter: grow ? 'none' : 'fade', box: { x: x + w / 2, y: y + h / 2, w, h } },
     (ctx, life) => {
       const p = grow ? s.ease.outQuart(life.p) : 1;
-      const ww = Math.max(1, w * p);
+      const ww = grow === 'up' ? w : Math.max(1, w * p);
+      const hh = grow === 'up' ? Math.max(1, h * p) : h;
+      const yy = grow === 'up' ? y + h - hh : y;
       if (color) {
         ctx.fillStyle = color;
-        ctx.fillRect(x, y, ww, h);
+        ctx.fillRect(x, yy, ww, hh);
       }
       if (stroke) {
         ctx.strokeStyle = stroke;
         ctx.lineWidth = sw;
-        ctx.strokeRect(x + sw / 2, y + sw / 2, ww - sw, h - sw);
+        ctx.strokeRect(x + sw / 2, yy + sw / 2, ww - sw, hh - sw);
       }
     },
   );
@@ -100,7 +103,7 @@ function endBook(s, n) {
 function endSet(s) {
   s.camera([]);
   s.image('assets/logo.png', { x: CX, y: 330, w: 560, frame: 'none', radius: 0, shadow: false, at: -1 });
-  s.image('assets/money-set-mockup.jpg', { x: CX, y: 700, w: 640, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  s.image('assets/money-set-mockup.jpg', { x: CX, y: 725, w: 600, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
   serif(s, 'The Money Set: three PDF ebooks on the money side of a business', { x: CX, y: 1065, size: 42, align: 'center', weight: 600, at: 0.35 });
   head(s, '$90 for all three (save $30)', { y: 1150, size: 56, align: 'center', x: CX, at: 0.55 });
   serif(s, '14-day money-back guarantee\nInstant PDF download', { x: CX, y: 1275, size: 36, align: 'center', color: GREY, at: 0.75 });
@@ -108,9 +111,18 @@ function endSet(s) {
   s.sfx('pop', 0.1, { gain: 0.5 });
 }
 
-// "Received a free copy before launch" line for reader quotes.
-function freeCopy(s, { y, at, book }) {
-  small(s, `Read: ${BOOKS[book].title} · Received a free copy before launch`, { y, size: 30, at });
+// "Received a free copy before launch": the brief requires it on screen
+// whenever a reader's story is shown.
+function freeCopy(s, { y = 1268, at = -1 } = {}) {
+  small(s, 'Received a free copy before launch', { y, size: 34, color: GREY, at });
+}
+
+// A labelled horizontal bar for a percentage. pt = pixels per point.
+function pctBar(s, { y, pct, pt, color, text, label, at, out, textColor = CREAM }) {
+  const still = at === -1;
+  small(s, label, { y: y - 36, size: 38, color: INK, at });
+  rect(s, { x: L, y, w: pct * pt, h: 140, color, at, out, grow: !still, sfx: still ? null : 'pop' });
+  small(s, text, { x: L + 28, y: y + 70, size: 58, color: textColor, at: still ? -1 : s.time(at) + 0.25, out });
 }
 // ---- end of brand helpers ----
 
@@ -174,11 +186,11 @@ export default {
       marks: {
         1: { color: GREEN, word: 'Sale', at: 'profit' },
         15: { color: RED, word: 'Bills', at: '#bills' },
-        8: { color: RED, word: 'Stock', at: '#stock' },
         30: { color: GREEN, word: 'Cash', at: '30 days' },
       },
       wait: 'later',
     });
+    small(s, 'Stock: paid for before it sells', { y: 520, size: 34, color: RED, at: '#stock' });
     bookRow(s, 1, 'Why profitable businesses run out of cash is in Business Finance & Cash Flow Made Clear, Book 1.', { y: 1110, at: '#bills' });
   },
 

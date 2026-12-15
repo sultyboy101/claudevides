@@ -186,11 +186,11 @@ export default {
       marks: {
         1: { color: GREEN, word: 'Sale', at: 'profit' },
         15: { color: RED, word: 'Bills', at: '#bills' },
-        8: { color: RED, word: 'Stock', at: '#stock' },
         30: { color: GREEN, word: 'Cash', at: '30 days' },
       },
       wait: 'later',
     });
+    small(s, 'Stock: paid for before it sells', { y: 520, size: 34, color: RED, at: '#stock' });
     bookRow(s, 1, 'Why profitable businesses run out of cash is in Business Finance & Cash Flow Made Clear, Book 1.', { y: 1110, at: '#bills' });
   },
 

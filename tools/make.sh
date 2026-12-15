@@ -19,7 +19,5 @@ if [[ "$STEP" == render || "$STEP" == all ]]; then
   $X render . > out/render.log 2>&1 || { tail -5 out/render.log; exit 1; }
   $X verify . > out/verify.log 2>&1
   tail -4 out/verify.log
-  cp out/video.mp4 "$ROOT/videos/$SLUG.mp4"
-  cp out/video.cover.jpg "$ROOT/videos/$SLUG.cover.jpg"
-  cp out/sheet.jpg "$ROOT/videos/$SLUG.sheet.jpg" 2>/dev/null || true
+  python3 "$ROOT/tools/collect.py" "$SLUG" >/dev/null
 fi
