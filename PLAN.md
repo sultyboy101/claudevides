@@ -36,9 +36,9 @@ From `output/REPORT.md` and the old `video.json` and `script.md` files:
 
 ## Book 2: Pricing & Profit Made Clear
 
-- [ ] 07 `s2-b2-full-cost`: Hearth's $8 sourdough loaf looks like $6.30 profit. With its share of overhead, its full cost is $7.53, so it earns 47 cents. (ch 2)
-- [ ] 08 `s2-b2-landed-cost`: Priya's $14 scarves cost $18 on the shelf once freight, duty, insurance and handling are added. (ch 2)
-- [ ] 09 `s2-b2-value-pricing`: Harbor's fixture is worth $310 to a restaurant. Cost-plus said $158; Dev charges $180, which adds $8,800 on a 400-fixture order. (ch 5)
+- [x] 07 `s2-b2-full-cost`: Hearth's $8 sourdough loaf looks like $6.30 profit. With its share of overhead, its full cost is $7.53, so it earns 47 cents. (ch 2)
+- [x] 08 `s2-b2-landed-cost`: Priya's $14 scarves cost $18 on the shelf once freight, duty, insurance and handling are added. (ch 2)
+- [x] 09 `s2-b2-value-pricing`: Harbor's fixture is worth $310 to a restaurant. Cost-plus said $158; Dev charges $180, which adds $8,800 on a 400-fixture order. (ch 5)
 - [ ] 10 `s2-b2-price-rise`: Raising the loaf from $8.00 to $8.50: Rosa can lose up to 7.35% of sales, so she needs at least 834 loaves a month. (ch 12)
 - [ ] 11 `s2-b2-reader-carlos`: Carlos E., hardware store owner: ran a smaller sale and made more. The scarf sale example: 34 sold, only 6 were extra, $144 less profit. (reader quote, ch 11)
 - [ ] 12 `s2-b2-price-waterfall`: Northgate's $100 list price becomes $88 in its pocket. A 30% margin on the invoice is 25.2% on what it keeps. (ch 15)
