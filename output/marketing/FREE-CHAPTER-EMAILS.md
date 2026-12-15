@@ -40,7 +40,7 @@ Here's your free chapter, Why Profitable Businesses Run Out of Cash:
 
 **[Download the free chapter]**
 
-The full book is Business Finance & Cash Flow Made Clear, one of the three books in The Money Set.
+It's chapter 11 of Business Finance & Cash Flow Made Clear, one of the three books in The Money Set. *(site)*
 
 Over the next week and a half we'll send three short emails. Each one walks through a worked example you can check against your own business in a few minutes: cash timing, pricing, and the true cost of a loan.
 
