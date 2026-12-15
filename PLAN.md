@@ -92,12 +92,12 @@ Branch `claude/videos-remake-hooks-cta`. Same 24 topics, same look and pacing (v
 - [x] 04 `s2-b1-drop-wholesale` → `final-videos/04-book1-drop-wholesale.mp4`
 - [x] 05 `s2-b1-cash-cycle` → `final-videos/05-book1-cash-cycle.mp4`
 - [x] 06 `s2-b1-reader-rachel` → `final-videos/06-book1-reader-rachel.mp4`
-- [ ] 07 `s2-b2-full-cost` → `final-videos/07-book2-full-cost.mp4`
-- [ ] 08 `s2-b2-landed-cost` → `final-videos/08-book2-landed-cost.mp4`
-- [ ] 09 `s2-b2-value-pricing` → `final-videos/09-book2-value-pricing.mp4`
-- [ ] 10 `s2-b2-price-rise` → `final-videos/10-book2-price-rise.mp4`
-- [ ] 11 `s2-b2-reader-carlos` → `final-videos/11-book2-reader-carlos.mp4`
-- [ ] 12 `s2-b2-price-waterfall` → `final-videos/12-book2-price-waterfall.mp4`
+- [x] 07 `s2-b2-full-cost` → `final-videos/07-book2-full-cost.mp4`
+- [x] 08 `s2-b2-landed-cost` → `final-videos/08-book2-landed-cost.mp4`
+- [x] 09 `s2-b2-value-pricing` → `final-videos/09-book2-value-pricing.mp4`
+- [x] 10 `s2-b2-price-rise` → `final-videos/10-book2-price-rise.mp4`
+- [x] 11 `s2-b2-reader-carlos` → `final-videos/11-book2-reader-carlos.mp4`
+- [x] 12 `s2-b2-price-waterfall` → `final-videos/12-book2-price-waterfall.mp4`
 - [ ] 13 `s2-b3-now-or-later` → `final-videos/13-book3-now-or-later.mp4`
 - [ ] 14 `s2-b3-reader-tobias` → `final-videos/14-book3-reader-tobias.mp4`
 - [ ] 15 `s2-b3-extra-payment` → `final-videos/15-book3-extra-payment.mp4`

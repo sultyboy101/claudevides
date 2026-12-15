@@ -1,18 +1,13 @@
-# Price from value, not markup
+# Price from what it's worth to the buyer
 
-## hook {lead=0 hold=0.8}
-Dev's business buys a light fixture for *$95*. [#q] What should it charge a restaurant?
+## hook {lead=0 hold=0.7}
+Pricing from your costs can leave money on the table. [#value] Here's how to price from value.
 
-## worth {hold=0.8}
-Its other choice is a standard fixture at *$120*. [#power] Dev's also saves $150 of power [#visit] and a $40 service visit.
-
-## value {hold=0.9}
-So it's worth up to *$310*. [#rule] Dev's usual markup would charge $158.
+## worth {hold=0.7}
+Dev sells a light fixture to a restaurant. [#other] The standard kind costs $120, [#power] but Dev's saves power [#visit] and a service visit, [#total] so it's worth up to *$310*.
 
 ## price {hold=0.9}
-He charges *$180*. [#gain] The restaurant is still $130 ahead, [#more] and Harbor makes $85.
+His usual markup says $158. [#charge] Dev charges *$180*, [#ahead] and the restaurant still comes out ahead.
 
-## book {hold=0.9}
-Book 2 shows how to price from what a product is worth [#evc] to the buyer.
-
-## end {min=2.6}
+## cta {hold=1.8}
+Value pricing is in [#title] Pricing and Profit Made Clear, [#price] a $40 PDF ebook on setting prices that leave a real profit. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

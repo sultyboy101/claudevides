@@ -251,14 +251,59 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 12. Book 2, section 15.2 (Table 15.1): Northgate Supply's price
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 12. Book 2, section 15.2 (Table 15.1): Northgate Supply's price
 // waterfall per $100 of list price. Invoice discounts -$6 -> invoice $94. Free delivery
 // -$3, year-end rebates -$2, returns and credits -$1 -> pocket price $88.
 // Goods cost $65.80: 30% margin on the invoice ($28.20), 25.2% on the pocket price ($22.20).
 
-const KICK = 'Book 2 · Price waterfall';
+const KICK = 'Price waterfall';
 const PX = W / 100;
-const Y0 = 600, RH = 76, GAP = 20;
+const Y0 = 640, RH = 56, GAP = 12;
 // [label, from, to, kind] kind: 'total' bar from 0, 'cut' floating red step
 const ROWS = [
   ['List price $100', 0, 100, 'total', INK],
@@ -276,10 +321,10 @@ function row(s, i, at) {
   const still = at === -1;
   if (kind === 'total') {
     rect(s, { x: L + a * PX, y, w: (b - a) * PX, h: RH, color, at, grow: !still, sfx: still ? null : 'pop' });
-    small(s, lab, { x: L + 24, y: y + RH / 2, size: 44, color: color === MUSTARD ? INK : CREAM, at: still ? -1 : s.time(at) + 0.25 });
+    small(s, lab, { x: L + 24, y: y + RH / 2, size: 40, color: color === MUSTARD ? INK : CREAM, at: still ? -1 : s.time(at) + 0.25 });
   } else {
     rect(s, { x: L + a * PX, y, w: (b - a) * PX, h: RH, color: RED, at, sfx: still ? null : 'pop' });
-    small(s, lab, { x: L + a * PX - 18, y: y + RH / 2, size: 44, color: RED, align: 'right', at });
+    small(s, lab, { x: L + a * PX - 18, y: y + RH / 2, size: 40, color: RED, align: 'right', at });
   }
 }
 
@@ -291,48 +336,29 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    head(s, 'List price: *$100*', { y: TOP + 80, size: 100, at: -1 });
+    head(s, 'Where your *list price* goes', { y: TOP + 80, size: 100, at: -1 });
     row(s, 0, 0.5);
-    s.icon('hand-coins', { x: CX, y: 900, size: 220, color: INK, at: '#keep' });
-    head(s, 'How much is *kept*?', { y: 1060, size: 76, align: 'center', x: CX, at: 'keep' });
+    s.icon('hand-coins', { x: CX, y: 930, size: 240, color: INK, at: '#where' });
   },
 
   invoice(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    head(s, 'The invoice says *$94*.', { y: TOP + 80, size: 96, at: '#inv' });
-    rows(s, 3, [-1, 'take', '#inv']);
-  },
-
-  leaks(s) {
-    s.camera([]);
-    kicker(s, 2, KICK, { at: -1 });
-    head(s, 'Costs the invoice *never shows*', { y: TOP + 80, size: 84, at: 0 });
-    rows(s, 6, [-1, -1, -1, '#delivery', '#rebates', '#returns']);
+    head(s, 'From list price to *what’s kept*', { y: TOP + 80, size: 88, at: 0 });
+    rows(s, 6, [0.2, '#inv', s.time('#inv') + 0.6, '#delivery', '#rebates', '#returns']);
   },
 
   pocket(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    head(s, 'Pocket price: *$88*', { y: TOP + 80, size: 100, at: 'pocket' });
-    rows(s, 7, [-1, -1, -1, -1, -1, -1, 'pocket']);
+    head(s, 'Pocket price: *$88*', { y: TOP + 80, size: 100, at: 0 });
+    rows(s, 7, [-1, -1, -1, -1, -1, -1, 0.3]);
+    calcRow(s, 'Margin on the sales report', '30%', { y: 1170, at: '#real', size: 56, color: GREY, valueColor: GREY });
+    rule(s, { y: 1212, color: SAND, at: '#real' });
+    calcRow(s, 'Margin on what it keeps', '25.2%', { y: 1252, at: s.time('#real') + 0.5, size: 56, valueColor: RED });
   },
 
-  margin(s) {
-    s.camera([]);
-    kicker(s, 2, KICK, { at: -1 });
-    head(s, 'The margin on the report is *too high*.', { y: TOP + 80, size: 84, at: 0 });
-    statBlock(s, { y: 600, h: 260, color: SAND, textColor: INK, label: 'Gross margin on the invoice price', value: '30%', at: 0.3, valueSize: 120 });
-    statBlock(s, { y: 900, h: 260, color: MUSTARD, textColor: INK, label: 'Margin on the pocket price', value: '25.2%', at: '#real', valueSize: 120 });
-    small(s, 'Goods cost $65.80 per $100 listed', { y: 1220, size: 40, color: GREY, at: s.time('#real') + 0.6 });
-  },
-
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 2, 'Chapter 15: Building and Reviewing a Pricing Plan', 'Section 15.2: Tracking the Price You Really Get', { at: 0, extraAt: '#act' });
-  },
-
-  end(s) {
-    endBook2(s, 2);
+  cta(s) {
+    ctaBook(s, 2);
   },
 };

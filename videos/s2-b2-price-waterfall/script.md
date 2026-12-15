@@ -1,21 +1,13 @@
 # Where the list price goes
 
-## hook {lead=0 hold=0.8}
-Northgate Supply lists a product at *$100*. [#keep] How much of that does the business really keep?
+## hook {lead=0 hold=0.7}
+The price on your list isn't what you keep. [#where] Here's where the money goes.
 
-## invoice {hold=0.8}
-Discounts on the invoice take $6, [#inv] so the invoice says *$94*.
+## invoice {hold=0.7}
+Northgate lists a product at *$100*. [#inv] Invoice discounts take $6. [#delivery] Then free delivery, [#rebates] year-end rebates [#returns] and return credits take more.
 
-## leaks {hold=0.8}
-Then come costs the invoice never shows: [#delivery] free delivery, [#rebates] year-end rebates, [#returns] and credits for returns.
+## pocket {hold=0.9}
+What it keeps, the *pocket price*, is $88. [#real] So a 30% margin on the sales report is really 25.2%.
 
-## pocket {hold=0.8}
-What's left is the *pocket price*, $88.
-
-## margin {hold=0.9}
-So the 30% gross margin on the sales reports [#real] is really 25.2%.
-
-## book {hold=0.9}
-Book 2 shows how to build this price waterfall from your own records, [#act] and where to act first.
-
-## end {min=2.6}
+## cta {hold=1.8}
+The price waterfall is in chapter 15 of [#title] Pricing and Profit Made Clear, [#price] a $40 PDF ebook on setting prices that leave a real profit. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

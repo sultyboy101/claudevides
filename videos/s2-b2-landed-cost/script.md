@@ -1,18 +1,13 @@
 # What a scarf really costs
 
-## hook {lead=0 hold=0.8}
-Priya orders 200 wool scarves at *$14* each. [#q] Is that what a scarf really costs her?
+## hook {lead=0 hold=0.7}
+If you import stock, the price on the invoice isn't what it costs you. [#landed] You need the *landed cost*.
 
-## add {hold=0.8}
-Before they reach the shelf, she pays for *freight*, [#duty] import duty and a customs broker, [#ins] insurance, [#handle] and the time to tag them.
+## add {hold=0.7}
+Priya's scarves cost *$14* each. [#freight] Then come freight, [#duty] duty and a customs broker, [#ins] insurance, [#handle] and the time to tag them.
 
 ## landed {hold=0.9}
-That brings each scarf to *$18*, [#more] four dollars more than the invoice.
+That brings each scarf to *$18*. [#miss] Price from $14, and four dollars of every scarf is never covered.
 
-## mistake {hold=0.9}
-Mark up the $14 price, [#miss] and every scarf carries four dollars of cost the price never covers.
-
-## book {hold=0.9}
-Book 2 shows how to work out landed cost, [#update] and why to redo it with each new shipment.
-
-## end {min=2.6}
+## cta {hold=1.8}
+Landed cost is in chapter 2 of [#title] Pricing and Profit Made Clear, [#price] a $40 PDF ebook on setting prices that leave a real profit. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

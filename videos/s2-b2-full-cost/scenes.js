@@ -251,11 +251,56 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 07. Book 2, chapter 2.4 (Table 2.4): Hearth's sourdough loaf.
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 07. Book 2, chapter 2.4 (Table 2.4): Hearth's sourdough loaf.
 // Price $8.00, variable $1.70, contribution $6.30. Direct fixed $2.78, kitchen
 // overhead $0.66, shop and office overhead $2.39: full cost $7.53, profit $0.47 (5.9%).
 
-const KICK = 'Book 2 · True cost';
+const KICK = 'Full cost';
 const PX = W / 8; // pixels per dollar: the bar is the $8 price
 const Y = 670, H = 190;
 const SEG = [
@@ -267,7 +312,7 @@ const SEG = [
 const xAt = (i) => L + SEG.slice(0, i).reduce((a, g) => a + g.v * PX, 0);
 
 function priceBar(s, at = -1) {
-  small(s, 'Price $8.00 a loaf', { y: Y - 40, size: 40, color: INK, at });
+  small(s, 'Price $8.00', { y: Y - 40, size: 40, color: INK, at });
   rect(s, { x: L, y: Y, w: W, h: H, stroke: INK, at });
 }
 
@@ -280,64 +325,48 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    head(s, 'One loaf sells for *$8*.', { y: TOP + 80, size: 100, at: -1 });
-    s.icon('store', { x: CX, y: 690, size: 200, color: INK, at: 0.4 });
-    const icons = [['wheat', 'Ingredients', 'Ingredients'], ['shopping-bag', 'Bag', 'bag'], ['credit-card', 'Card fee', 'card']];
-    icons.forEach(([ic, lab, cue], i) => {
-      const x = L + 144 + i * 288;
-      s.icon(ic, { x, y: 900, size: 130, color: INK, at: cue });
-      small(s, lab, { x, y: 1010, size: 42, color: INK, align: 'center', at: cue });
-    });
-    rule(s, { y: 1080, color: SAND, at: 'come' });
-    calcRow(s, 'Cost of one loaf', '$1.70', { y: 1150, at: 'come', size: 64 });
+    head(s, 'What does one product *really* cost you?', { y: TOP + 80, size: 92, at: -1 });
+    s.icon('receipt', { x: CX, y: 830, size: 240, color: INK, at: 0.4, out: '#how' });
+    rect(s, { x: L, y: 720, w: W, h: 300, color: MUSTARD, at: '#how', grow: true, sfx: 'pop' });
+    s.text('Full cost', { x: L + 40, y: 790, align: 'left', size: 70, font: 'display', color: INK, at: s.time('#how') + 0.2, sfx: false });
+    serif(s, 'Every cost the product carries,\nnot only what goes into it.', { x: L + 40, y: 870, size: 46, color: INK, valign: 'top', at: s.time('#how') + 0.5 });
   },
 
   looks(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    head(s, 'That leaves *$6.30*.', { y: TOP + 80, size: 100, at: 0 });
-    priceBar(s);
-    seg(s, 0, -1);
-    rect(s, { x: xAt(1), y: Y, w: W - 1.7 * PX, h: H, color: MUSTARD, at: '$6.30', grow: true, sfx: 'pop' });
-    small(s, '$6.30', { x: xAt(1) + (W - 1.7 * PX) / 2, y: Y + H / 2, size: 72, color: INK, align: 'center', at: s.time('$6.30') + 0.3 });
-    small(s, '$1.70', { x: L + 0.85 * PX, y: Y + H / 2, size: 44, color: INK, align: 'center', at: -1 });
-    serif(s, 'Left over from each loaf after the ingredients.', { x: L, y: 950, size: 50, color: BODY, valign: 'top', at: '#big' });
-    s.icon('thumbs-up', { x: CX, y: 1180, size: 140, color: INK, at: 'healthy' });
+    head(s, "Rosa's *$8* loaf", { y: TOP + 80, size: 100, at: 0 });
+    priceBar(s, 0.2);
+    rect(s, { x: L, y: Y, w: 1.7 * PX, h: H, color: SAND, at: '#var', grow: true, sfx: 'pop' });
+    small(s, '$1.70', { x: L + 0.85 * PX, y: Y + H / 2, size: 44, color: INK, align: 'center', at: s.time('#var') + 0.2 });
+    rect(s, { x: xAt(1), y: Y, w: W - 1.7 * PX, h: H, color: MUSTARD, at: '#big', grow: true, sfx: 'pop' });
+    small(s, '$6.30', { x: xAt(1) + (W - 1.7 * PX) / 2, y: Y + H / 2, size: 72, color: INK, align: 'center', at: s.time('#big') + 0.3 });
+    calcRow(s, 'Ingredients, bag, card fee', '$1.70', { y: 950, at: '#var', size: 52 });
+    rule(s, { y: 1010, color: SAND, at: '#big' });
+    calcRow(s, 'Left from each loaf', '$6.30', { y: 1070, at: '#big', size: 52 });
+    serif(s, 'Looks like a very healthy price.', { x: L, y: 1150, size: 46, color: BODY, valign: 'top', at: s.time('#big') + 0.8 });
   },
 
   layers(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    head(s, 'Each loaf carries *more*.', { y: TOP + 80, size: 100, at: 0 });
+    head(s, 'Each loaf carries *more*.', { y: TOP + 80, size: 100, at: 0, out: '#total' });
+    head(s, 'Full cost: *$7.53*', { y: TOP + 80, size: 100, at: '#total' });
     priceBar(s);
     seg(s, 0, -1);
     seg(s, 1, 'shift');
     seg(s, 2, '#kitchen');
-    seg(s, 3, '#shop');
+    seg(s, 3, s.time('#kitchen') + 0.7);
     calcRow(s, 'Ingredients, bag, card fee', '$1.70', { y: 950, at: -1, size: 52 });
     calcRow(s, 'Baker’s shift and mixer', '$2.78', { y: 1030, at: 'shift', size: 52 });
     calcRow(s, 'Share of the kitchen', '$0.66', { y: 1110, at: '#kitchen', size: 52 });
-    calcRow(s, 'Share of shop and office', '$2.39', { y: 1190, at: '#shop', size: 52 });
-  },
-
-  full(s) {
-    s.camera([]);
-    kicker(s, 2, KICK, { at: -1 });
-    head(s, 'Full cost: *$7.53*', { y: TOP + 80, size: 100, at: '#total' });
-    priceBar(s);
-    for (let i = 0; i < 4; i++) seg(s, i, -1, false);
+    calcRow(s, 'Share of shop and office', '$2.39', { y: 1190, at: s.time('#kitchen') + 0.7, size: 52 });
     rect(s, { x: xAt(4), y: Y, w: 0.47 * PX, h: H, color: MUSTARD, at: '#profit', grow: true, sfx: 'pop' });
     drawCircle(s, { x: xAt(4) + 0.235 * PX, y: Y + H / 2, rx: 70, ry: 140, at: s.time('#profit') + 0.3, color: RED });
-    statBlock(s, { y: 950, h: 240, color: MUSTARD, textColor: INK, label: 'Profit per loaf', value: '47 cents', at: 'cents' });
-    small(s, 'A 5.9% profit margin, before the owner’s own time', { y: 1250, size: 40, color: GREY, at: s.time('cents') + 0.5 });
+    small(s, 'Profit: 47 cents', { x: R, y: Y - 40, size: 44, color: RED, align: 'right', at: s.time('just') + 0.4 });
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 2, 'Chapter 2: Knowing Your True Cost', 'Worksheet B.1: Unit Cost, for your own products', { at: 0, extraAt: '#ws' });
-  },
-
-  end(s) {
-    endBook2(s, 2);
+  cta(s) {
+    ctaBook(s, 2);
   },
 };

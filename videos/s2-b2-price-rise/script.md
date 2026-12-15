@@ -1,18 +1,13 @@
 # Will a price rise pay?
 
-## hook {lead=0 hold=0.8}
-Rosa sells 900 sourdough loaves a month at *$8*. [#q] Should she charge $8.50?
+## hook {lead=0 hold=0.7}
+Thinking of raising your prices? [#check] Here's a quick check on whether it will pay.
 
-## math {hold=0.8}
-Each loaf leaves *$6.30* over its own costs, [#add] and the rise adds 50 cents.
-
-## formula {hold=0.9}
-Divide 50 cents by the new $6.80. [#pct] She can lose 7.35% of sales, [#floor] about 66 loaves.
+## math {hold=0.7}
+Rosa sells 900 loaves a month at *$8*, [#q] and wants to charge $8.50. [#rise] That adds 50 cents a loaf, [#floor] so she must still sell at least *834*.
 
 ## estimate {hold=0.9}
-Her estimate at $8.50 is *830*. [#keep] So Rosa keeps the price at $8.
+Her own estimate at $8.50 is *830*. [#keep] So Rosa keeps the price at $8.
 
-## book {hold=0.9}
-Book 2 has a price-increase check [#ws] that runs this test for any product.
-
-## end {min=2.6}
+## cta {hold=1.8}
+The price-rise check is in [#title] Pricing and Profit Made Clear, [#price] a $40 PDF ebook on setting prices that leave a real profit. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

@@ -1,4 +1,4 @@
-// Series 2, video 11. Reader quote, word for word: Carlos E., hardware store owner
+// Remake, video 11. Reader quote, word for word: Carlos E., hardware store owner
 // (cleared for ads; "Received a free copy before launch" stays on screen).
 // Book 2, chapter 11 "The True Cost of a Discount": Cobalt & Thread's 20% scarf sale.
 // Normal weekend 20, sale weekend 34 (+70%): 20 anyway, 8 pulled forward, 6 extra.
@@ -27,9 +27,10 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
-    rect(s, { x: L, y: TOP + 90, w: 14, h: 70, color: MUSTARD, at: -1 });
-    serif(s, Q1, { x: L, y: TOP + 200, size: 76, weight: 600, color: INK, valign: 'top', at: -1 });
-    s.icon('tag', { x: CX, y: 930, size: 200, color: INK, at: '#quote' });
+    head(s, 'Are your sales *making you money*?', { y: TOP + 80, size: 96, at: -1 });
+    s.icon('tag', { x: CX, y: 800, size: 200, color: INK, at: 0.4, out: '#carlos' });
+    rect(s, { x: L, y: 720, w: 14, h: 70, color: MUSTARD, at: '#carlos' });
+    serif(s, Q1, { x: L, y: 820, size: 64, weight: 600, color: INK, valign: 'top', at: '#carlos' });
     byline(s);
   },
 
@@ -54,10 +55,10 @@ export default {
     small(s, 'Bought anyway: 20', { x: L + 44, y: 851, size: 38, color: INK, at: 0.2 });
     rect(s, { x: L + 500, y: 836, w: 30, h: 30, color: GREY, at: 1.0 });
     small(s, 'Bought early: 8', { x: L + 544, y: 851, size: 38, color: INK, at: 1.0 });
-    small(s, 'Extra sales needed to break even: 14', { y: 950, size: 40, color: INK, at: '#need' });
-    squares(s, { n: 14, y: 1000, per: 14, sq: 54, gap: 7, stroke: true, at: '#need', step: 0.02 });
-    squares(s, { n: 6, y: 1000, per: 14, sq: 54, gap: 7, color: MUSTARD, at: '#six', step: 0.08 });
-    small(s, 'The sale got 6', { y: 1110, size: 44, color: RED, at: '#six' });
+    small(s, 'Extra sales needed to break even: 14', { y: 950, size: 40, color: INK, at: 1.6 });
+    squares(s, { n: 14, y: 1000, per: 14, sq: 54, gap: 7, stroke: true, at: 1.6, step: 0.02 });
+    squares(s, { n: 6, y: 1000, per: 14, sq: 54, gap: 7, color: MUSTARD, at: 2.3, step: 0.08 });
+    small(s, 'The sale got 6', { y: 1110, size: 44, color: RED, at: 2.8 });
   },
 
   change(s) {
@@ -68,14 +69,7 @@ export default {
     byline(s);
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 2, 'Chapter 11: The True Cost of a Discount', 'Worksheet B.3: Discount Break-Even', { at: 'Book' });
-    small(s, 'Carlos E., hardware store owner', { y: 1200, size: 42, color: INK, at: 0 });
-    small(s, 'Received a free copy before launch', { y: 1258, size: 40, color: INK, at: 0 });
-  },
-
-  end(s) {
-    endBook2(s, 2);
+  cta(s) {
+    ctaBook(s, 2);
   },
 };

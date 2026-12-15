@@ -323,7 +323,7 @@ function chart(s, { vals, from = null, at, still = false, hi = [], hiAt, red = t
     ctx.fillRect(L, BASE, W, 4);
   });
   for (let i = 0; labels && i < 13; i++) {
-    if (i % 2 === 0 || i === 5 || i === 11) small(s, String(i + 1), { x: bx(i) + BW / 2, y: BASE + 36, size: 32, color: GREY, align: 'center', at: -1 });
+    if (i % 2 === 0 || i === 5 || i === 11) small(s, String(i + 1), { x: bx(i) + BW / 2, y: BASE + 36, size: 32, color: GREY, align: 'center', at: still ? -1 : at });
   }
   for (const wk of hi) ringBar(s, wk, vals, hiAt);
 }
