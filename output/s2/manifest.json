@@ -304,5 +304,39 @@
     "understood": 100,
     "verify": "passed",
     "in_range": true
+  },
+  {
+    "name": "ms-start-here-9x16",
+    "slug": "s2-ms-start-here",
+    "title": "Start with your own problem",
+    "product": "The Money Set",
+    "words": 83,
+    "script": "The Money Set is three books, but you don't have to start on page one. Its Worksheet Pack opens with a page called Start here. It lists eight common money problems. Making a profit, but always short of cash? Read Book 1, chapter 11, then fill in the 13-week cash forecast. Planning a sale? Read the discount chapter in Book 2, then fill in the discount break-even sheet. Comparing loan offers? Book 3 has the chapters, and a worksheet to line them up.",
+    "duration": 37.8,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.1,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
+  },
+  {
+    "name": "ms-the-businesses-9x16",
+    "slug": "s2-ms-the-businesses",
+    "title": "The businesses inside the books",
+    "product": "The Money Set",
+    "words": 83,
+    "script": "The Money Set teaches with small, made-up businesses, and the same ones come back from book to book. Sam's coffee cart builds its first statements in Book 1, and pays down its loan in Book 3. Rosa's bakery prices its sourdough in Book 2. In Book 3, it weighs a third oven. There's also a clothing store, a lighting wholesaler, a distributor and a design studio. The set is built to be read in order, so each book builds on the one before.",
+    "duration": 36.5,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.1,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
   }
 ]

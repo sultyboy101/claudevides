@@ -54,8 +54,8 @@ From `output/REPORT.md` and the old `video.json` and `script.md` files:
 
 ## The Money Set
 
-- [ ] 19 `s2-ms-start-here`: The Worksheet Pack: all 15 worksheets in one PDF, and a Start here page that matches 8 common problems to a chapter and a worksheet.
-- [ ] 20 `s2-ms-the-businesses`: The same made-up small businesses run through all three books: a coffee cart, a bakery, a clothing store, a supplier, a lighting wholesaler and a design studio.
+- [x] 19 `s2-ms-start-here`: The Worksheet Pack: all 15 worksheets in one PDF, and a Start here page that matches 8 common problems to a chapter and a worksheet.
+- [x] 20 `s2-ms-the-businesses`: The same made-up small businesses run through all three books: a coffee cart, a bakery, a clothing store, a supplier, a lighting wholesaler and a design studio.
 - [ ] 21 `s2-ms-free-chapter`: Read before you buy: Book 1's chapter 11, "Why Profitable Businesses Run Out of Cash", is a free 24-page PDF on the site.
 - [ ] 22 `s2-ms-three-questions`: Three questions, one book each: what you must sell to cover costs, what a product really costs you, and whether a purchase pays for itself.
 - [ ] 23 `s2-ms-inside-a-chapter`: How every chapter works: a key question, worked examples, check-your-understanding questions, key terms, a case, and answers at the back.
