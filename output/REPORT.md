@@ -22,7 +22,18 @@ Each video has three files next to it: the `.mp4`, a `.cover.jpg` thumbnail and 
 - `POSTING-KIT.md`: which file goes where, a two-week posting order, captions and ad copy checked against platform limits, carousel captions for Instagram and LinkedIn, and a paid test plan.
 - `SALES-PAGE.md`: Money Set landing page copy, with a headline matched to each ad topic and a list of claims I left out and what would unlock them.
 - `EMAILS.md`: five post-purchase emails inside the 14-day guarantee window. The last one asks buyers for stories you can quote.
+- `FREE-CHAPTER-EMAILS.md`: your free chapter has no email capture today. This puts a form in front of it and adds a five-email sequence that turns chapter readers into buyers.
+- `LAUNCH-CHECKLIST.md`: what your store runs (WooCommerce, Blocks checkout, Meta's own plugin), how to prove a purchase reaches Meta exactly once, and how to run the first paid test.
 - `.agents/product-marketing.md` (repo root): the shared context your marketing skills read first, drafted from the brief and handoff, with gaps marked "to confirm".
+
+## What I found on your live site
+
+I read marginandmodel.com's public pages (home, cart, checkout, The Money Set) without logging in or buying anything. Four findings matter:
+
+1. **The free chapter has no email capture.** "Read a free chapter (PDF)" links straight to the file, so readers who don't buy that day can't be followed up. `FREE-CHAPTER-EMAILS.md` fixes this, and it's the cheapest win I found.
+2. **Purchase tracking isn't proven yet.** The Meta pixel is installed through Meta's own WooCommerce plugin and fires page and product views. Whether a purchase arrives once, with the right value, needs one real order. `LAUNCH-CHECKLIST.md` step 3 is a ten-minute check.
+3. **The site has four more reader quotes than the brief clears** (Rachel D., Felix N., Carlos E., Tobias W.). I used only Simone A. and Ingrid L., as the brief says. If the other four agreed to be quoted, they're ready-made proof for more ads.
+4. **The site names the worksheets, and The Money Set includes a Worksheet Pack.** The sales page and emails now use these, marked as site facts. The videos still use only the brief.
 
 ## Which to run first
 

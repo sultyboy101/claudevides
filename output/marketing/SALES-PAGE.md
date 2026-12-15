@@ -1,6 +1,6 @@
 # Sales page copy: The Money Set
 
-Landing page copy for traffic from the videos and ads. Diagnosis: situation A (no existing page was supplied), so the argument is built from `video-brief.md` and `.agents/product-marketing.md`. Every number and claim comes from the brief. Gaps are marked `[NEED: ...]`.
+Landing page copy for traffic from the videos and ads. Diagnosis: situation A (no existing page was supplied), so the argument is built from `video-brief.md` and `.agents/product-marketing.md`. Every number and claim comes from the brief, plus a few details from your live site (https://marginandmodel.com, read on 2026-12-15): product links, worksheet names, the Worksheet Pack and the refund terms. Those are marked *(site)*. Gaps are marked `[NEED: ...]`.
 
 One page, one action: buy The Money Set. Single books are offered lower down for people who want to start with one.
 
@@ -18,7 +18,7 @@ One page, one action: buy The Money Set. Single books are offered lower down for
 
 **Under the button:** All three books for $90 (save $30). 14-day money-back guarantee. Instant PDF download.
 
-`[NEED: checkout link for the button]`
+**Button link:** https://marginandmodel.com/product/the-money-set/ *(site)*
 
 ### Hero headlines matched to each ad
 
@@ -61,7 +61,7 @@ In our worked example, an online lender offers $100,000 over 5 years at "just 5%
 | 2. Pricing & Profit Made Clear | Markup vs margin, cost-plus, value-based and competitive pricing, discounts, and raising prices | 220+ pages | $40 |
 | 3. Business Funding & Returns Made Clear | Loans and their true cost, lenders, investors, payback, ROI, NPV, and funding requests | 230+ pages | $40 |
 
-Each book has worked examples that follow small businesses, review questions, 5 fill-in worksheets and a glossary.
+Each book has worked examples that follow small businesses, review questions, 5 fill-in worksheets and a glossary. Worksheets include a 13-week cash forecast and a break-even worksheet (Book 1), a markup and margin converter and a discount break-even check (Book 2), and a borrowing offer comparison and a loan affordability check (Book 3). *(site)*
 
 `[Show the money-set mockup image here, and each cover beside its row.]`
 
@@ -75,6 +75,7 @@ Each book has worked examples that follow small businesses, review questions, 5 
 - Review questions in every book
 - 15 fill-in worksheets, 5 in each book, for your own numbers
 - A glossary in every book
+- With The Money Set, the Worksheet Pack: all 15 worksheets in one printable PDF, with a Start here page that points you to the chapter to read first *(site)*
 
 ---
 
@@ -116,7 +117,7 @@ These are summaries of what each reader told us, kept exactly as given. Add more
 The set saves $30.
 
 **Button:** Get The Money Set for $90
-**Secondary link:** Or choose one book for $40 `[NEED: single-book checkout links]`
+**Secondary link:** Or choose one book for $40 *(site links: https://marginandmodel.com/product/business-finance-cash-flow-made-clear/, https://marginandmodel.com/product/pricing-profit-made-clear/, https://marginandmodel.com/product/business-funding-returns-made-clear/)*
 
 14-day money-back guarantee. Instant PDF download.
 
@@ -131,10 +132,10 @@ Small business owners, managers, people starting a business, and students. They 
 They are meant to be read in order, and each book also stands on its own. If one mistake is costing you now, start with that book.
 
 **What format are they?**
-PDF ebooks. You download them right after checkout.
+PDF ebooks. After payment you get a download link on the order page and by email. You don't need an account. *(site)*
 
 **What if they don't help?**
-You have 14 days to ask for your money back. `[NEED: link to the refund policy]`
+Read the book and try the worksheets. If you don't find at least one clear way to improve your pricing, cash flow or funding decisions, reply to your order email within 14 days with a short note on what didn't work, and we'll refund 100% of your purchase. *(site; full terms at https://marginandmodel.com/refund-policy/)*
 
 **Is the loan example a real lender?**
 No. It is a worked example from Book 3, chapter 5, built to show how a quoted rate and a true rate differ.
@@ -162,6 +163,8 @@ No. It is a worked example from Book 3, chapter 5, built to show how a quoted ra
 ---
 
 ## Annotations
+
+- **Reader quotes on your site.** Your homepage shows six reader quotes. The brief clears only two of them for marketing (Simone A. and Ingrid L.), so this page uses only those two. If Rachel D., Felix N., Carlos E. and Tobias W. agreed to be quoted, add them here with the same "received a free copy before launch" line.
 
 - **Headline.** "Made clear" is the brand's own term and the series name, so a competitor can't use the line unchanged. It names the audience (small business) and the promise (clear money side) without a claim the brief can't support.
 - **Mistakes section.** Each mistake is shown with the brief's checked numbers. That's the strongest proof the page has until there are more reader stories.

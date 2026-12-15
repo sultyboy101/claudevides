@@ -13,7 +13,7 @@ Timing: Immediately, day 2, day 5, day 9, day 12
 Exit conditions: Refund requested; unsubscribed
 ```
 
-Placeholders to fill before sending: `[download link]`, `[reply-to address]`, `[refund policy link]`.
+Filled in from your live site (read on 2026-12-15): reply-to hello@marginandmodel.com, refunds at https://marginandmodel.com/request-a-refund/ under the terms at https://marginandmodel.com/refund-policy/. WooCommerce already emails the download link on purchase, so `[download link]` means the order page link from that email. Worksheet names come from your site.
 
 ---
 
@@ -37,7 +37,7 @@ The books are meant to be read in order:
 
 If one mistake is costing you right now, start with the book that covers it. Each book stands on its own.
 
-Every book has 5 fill-in worksheets for your own numbers. Over the next two weeks we'll send three short emails, each with one check worth running on your own business first.
+Every book has 5 fill-in worksheets for your own numbers, and the Worksheet Pack puts all 15 in one printable PDF, with a Start here page that points you to the chapter to read first. Over the next two weeks we'll send three short emails, each with one check worth running on your own business first.
 
 Margin & Model
 
@@ -65,7 +65,7 @@ Try it on one of your own products today:
 2. Divide the profit by the selling price. That's your margin.
 3. Compare it with the percentage you add to your costs.
 
-If the two numbers are further apart than you expected, start Book 2, Pricing & Profit Made Clear. It works through markup and margin step by step, and has 5 fill-in worksheets for your own numbers.
+If the two numbers are further apart than you expected, start Book 2, Pricing & Profit Made Clear. Its markup and margin converter worksheet does this for every product you sell.
 
 Margin & Model
 
@@ -93,7 +93,7 @@ That's how a business can make a profit and still run out of cash.
 
 This week, take your last month of sales and mark the day each customer actually paid. Then mark the days your bills and loan payments went out. The weeks where money left before it came in are the ones to plan for.
 
-Book 1, Business Finance & Cash Flow Made Clear, works through this step by step, and has 5 fill-in worksheets for your own numbers.
+Book 1, Business Finance & Cash Flow Made Clear, works through this step by step. Its 13-week cash forecast worksheet maps the gap for your own business.
 
 Margin & Model
 
@@ -117,7 +117,7 @@ The online loan costs $2,083.33 a month, $125,000 in all. Its true rate, the eff
 
 Add-on rates can do this. In a shorter example, 6.9% add-on on $50,000 over 5 years is a true rate of about 12.3%, close to double.
 
-If you have a loan offer in front of you, or expect one this year, read Book 3, Business Funding & Returns Made Clear, before you sign. It covers loans and their true cost, and has 5 fill-in worksheets for your own numbers.
+If you have a loan offer in front of you, or expect one this year, read Book 3, Business Funding & Returns Made Clear, before you sign. Its borrowing offer comparison worksheet puts your own quotes side by side.
 
 Margin & Model
 
@@ -139,11 +139,11 @@ Reply with a line or two. For example, a price you changed, a cash gap you spott
 
 With your permission, we may share your story with other owners, using only your first name, last initial and type of business. We'll always say you're a reader, and we'll check the wording with you first.
 
-If the books aren't helping, reply to this email and we'll refund you. You have until day 14. `[refund policy link]`
+If the books aren't helping, reply to your order email by day 14 with a short note on what didn't work for your business, and we'll refund 100% of your purchase. Or use https://marginandmodel.com/request-a-refund/.
 
 Margin & Model
 
-**CTA:** Reply to this email → `[reply-to address]`
+**CTA:** Reply to this email → hello@marginandmodel.com
 
 **Body (single-book buyers):**
 

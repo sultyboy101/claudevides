@@ -1,9 +1,9 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-15
 
-Drafted from `video-brief.md` and `HANDOFF.md`. Anything marked *To confirm* was not in those files and needs your answer before copy relies on it.
+Drafted from `video-brief.md` and `HANDOFF.md`, then checked against the live site (marginandmodel.com, read on 2026-12-15); site facts are marked *(site)*. Anything marked *To confirm* still needs your answer before copy relies on it.
 
 ## Product Overview
 
@@ -24,6 +24,14 @@ Drafted from `video-brief.md` and `HANDOFF.md`. Anything marked *To confirm* was
 | 3. Business Funding & Returns Made Clear | 230+ | Loans and their true cost, lenders, investors, payback, ROI, NPV, funding requests | Vermilion #E4572E |
 
 The set: 800+ pages, 45 chapters, 15 worksheets. Meant to be read in order: read the numbers, earn money, grow it.
+
+**Worksheets named on the site** *(site)*: Book 1 includes a 13-week cash forecast and a break-even worksheet; Book 2 a markup and margin converter and a discount break-even check; Book 3 a borrowing offer comparison and a loan affordability check. The Money Set also includes the **Worksheet Pack**: all 15 worksheets in one printable PDF, with a Start here page that points to the chapter to read first.
+
+**Free chapter** *(site)*: "Why Profitable Businesses Run Out of Cash", a PDF linked from the homepage with no email capture (see `output/marketing/FREE-CHAPTER-EMAILS.md`).
+
+**Delivery and refunds** *(site)*: download link on the order page and by email, no account needed. Refund: if the reader doesn't find at least one clear way to improve their pricing, cash flow or funding decisions, they reply to the order email within 14 days with a short note and get 100% back. Policy at /refund-policy/, requests at /request-a-refund/. Contact: hello@marginandmodel.com.
+
+**Store** *(site, observed)*: WooCommerce with the Blocks checkout, WooPayments, and the Meta pixel through Facebook for WooCommerce. No Google or TikTok tags seen. See `output/marketing/LAUNCH-CHECKLIST.md`.
 
 ## Target Audience
 
@@ -107,7 +115,15 @@ The set: 800+ pages, 45 chapters, 15 worksheets. Meant to be read in order: read
 
 ## Customer Language
 
-**How they describe the problem:** *No verbatim customer language yet.* The two reader stories below are summaries, not quotes. Collect real phrases from comments, emails and refund reasons.
+**How they describe the problem** (verbatim from reader quotes on the site; *not cleared for ads*, the brief clears only the Simone and Ingrid summaries) *(site)*:
+- "My business made a profit every month and I still struggled to pay my bills." (Rachel D., event planner)
+- "I had no idea how much I had to sell just to cover my costs." (Felix N., café owner)
+- "I added 40% to my cost and assumed my margin was 40%. It was 28.6%." (Simone A., online shop owner)
+- "I used to run sales with no idea what they cost me." (Carlos E., hardware store owner)
+- "I'd been offered almost the same deal on a van." (Ingrid L., starting a business)
+- "At work I have to make a case for every big purchase." (Tobias W., operations manager)
+
+Collect more from comments, emails and refund reasons.
 
 **How they describe us:** *To collect.*
 
@@ -138,7 +154,7 @@ Derived from rules the brief already enforces. Confirm the wording.
 *Costs us:* We give up words like "Explained" and "best-selling" that many book ads lean on.
 
 **4. Real readers, disclosed.** We quote only real readers, and say they received a free copy.
-*Costs us:* Only two reader stories so far, used exactly as given.
+*Costs us:* Six reader quotes on the site, but only the two the brief clears go in ads, each used exactly as given.
 
 **5. Your money back if it doesn't help.** 14-day money-back guarantee.
 *Costs us:* Refunds.
@@ -178,7 +194,7 @@ Written as "we" and "our".
 
 **Customers:** None named.
 
-**Testimonials** (summaries, always shown with "Received a free copy before launch"):
+**Testimonials** (summaries cleared by the brief, always shown with "Received a free copy before launch"; four more quotes are on the site but not cleared for ads):
 - Simone A., online shop owner: added 40% to her costs for years and thought she kept 40%; she kept 28.6% (Book 2, page 38).
 - Ingrid L., starting a business: the "just 5%" loan was really 9.55% (Book 3, page 77).
 
@@ -193,7 +209,7 @@ Written as "we" and "our".
 ## Goals
 
 **Business goal:** Sell The Money Set.
-**Conversion action:** Purchase at marginandmodel.com.
+**Conversion action:** Purchase at marginandmodel.com/product/the-money-set/ ($90), or one book at $40. *(site)*
 **Current metrics:** *To confirm* (traffic, conversion rate, average order).
 
 ## Paid Ads (optional)
@@ -229,4 +245,5 @@ Written as "we" and "our".
 
 *Newest first. One line per revision: what changed and why.*
 
+- v2 (2026-12-15) Added site facts: worksheet names, Worksheet Pack, free chapter, refund terms, store stack and verbatim reader language (not cleared for ads); add-on rate glossary entry now uses only the brief's example.
 - v1 (2026-12-15) Initial context, drafted from video-brief.md and HANDOFF.md.
