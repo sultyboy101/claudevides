@@ -1,0 +1,34 @@
+{
+  "extends": "clean",
+  "name": "margin-and-model",
+  "bg": "#F3F1EC",
+  "ink": "#16181B",
+  "muted": "#6B6E73",
+  "surface": "#E8E4DB",
+  "accent": "red",
+  "colors": {
+    "red": "#E4572E",
+    "green": "#2F5D50",
+    "yellow": "#E9C46A",
+    "gray": "#6B6E73",
+    "orange": "#E4572E"
+  },
+  "fonts": {
+    "display": {
+      "family": "Archivo Wide",
+      "weight": 900
+    },
+    "body": {
+      "family": "Source Serif 4",
+      "weight": 600
+    }
+  },
+  "background": "plain",
+  "radius": 0,
+  "transition": "cut",
+  "caption": {
+    "bg": "rgba(22,24,27,0.94)",
+    "fg": "#F3F1EC",
+    "active": "#E9C46A"
+  }
+}
