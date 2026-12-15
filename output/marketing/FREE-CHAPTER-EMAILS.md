@@ -108,7 +108,7 @@ In a worked example in Book 3, a business compares three loan offers. An online 
 
 The online loan costs $2,083.33 a month, $125,000 in all. Its true rate is 9.55%. That makes it the most expensive of the three, even though its quoted rate is the lowest.
 
-If a loan offer is in front of you this year, ask each lender for the effective annual rate, and compare the offers on that.
+If a loan offer is in front of you this year, ask each lender for the total you'll pay back and the true rate, and compare offers on those.
 
 Business Funding & Returns Made Clear covers loans and their true cost. Its worksheets include a borrowing offer comparison. *(site)* It's $40 as a PDF.
 

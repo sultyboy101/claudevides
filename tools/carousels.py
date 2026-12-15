@@ -158,8 +158,8 @@ CAROUSELS = {
     hbar(s, { y: 920, w: 12.3 * pt, color: RED, text: 'About 12.3%', label: 'True rate' });
     small(s, 'Close to double', { x: R, y: 1100, size: 48, color: RED, align: 'right', at: -1 });""",
   r"""head(s, 'Before you sign, find the *true rate*.', { y: TOP + 10, size: 100, at: -1 });
-    serif(s, 'Ask each lender for the effective annual rate. That is the true rate.', { x: L, y: 640, size: 48, weight: 600, valign: 'top', at: -1 });
-    serif(s, 'Compare offers on their true rates, the way the worked example does.', { x: L, y: 900, size: 48, weight: 600, valign: 'top', at: -1 });""",
+    serif(s, 'Ask each lender for the total you will pay back and the true rate.', { x: L, y: 640, size: 48, weight: 600, valign: 'top', at: -1 });
+    serif(s, 'Compare offers on those, the way the worked example does.', { x: L, y: 900, size: 48, weight: 600, valign: 'top', at: -1 });""",
   r"""closeSlide(s, 3, 'Loans and their true cost: *Book 3*.');""",
  ],
 }
