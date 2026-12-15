@@ -29,9 +29,9 @@ const BOOKS = {
 // A flat, square rectangle, no shadow. grow: true grows it from the left edge.
 // stroke draws an ink outline (like the bars in the brand examples).
 // grow: 'up' grows it from the bottom edge instead.
-function rect(s, { x, y, w, h, color, at, out, grow = false, dur = 0.45, stroke = null, sw = 4, sfx = null }) {
+function rect(s, { x, y, w, h, color, at, out, grow = false, dur = 0.45, stroke = null, sw = 4, sfx = null, overlap = false }) {
   s.draw(
-    { at, out, outDur: 0.2, dur: grow === 'up' ? Math.max(dur, 0.7) : dur, enter: grow ? 'none' : 'fade', box: { x: x + w / 2, y: y + h / 2, w, h } },
+    { at, out, outDur: 0.2, dur: grow === 'up' ? Math.max(dur, 0.7) : dur, enter: grow ? 'none' : 'fade', overlap, box: { x: x + w / 2, y: y + h / 2, w, h } },
     (ctx, life) => {
       const p = grow ? s.ease.outQuart(life.p) : 1;
       const ww = grow === 'up' ? w : Math.max(1, w * p);
@@ -127,7 +127,7 @@ function pctBar(s, { y, pct, pt, color, text, label, at, out, textColor = CREAM 
 // A hand-drawn ellipse that draws itself on around a key number, with a
 // scribble sound. x, y is the center; rx, ry the radii.
 function drawCircle(s, { x, y, rx, ry, at, out, color = RED, sw = 9, dur = 0.55 }) {
-  s.draw({ at, out, outDur: 0.2, dur, enter: 'none', box: { x, y, w: rx * 2 + sw * 4, h: ry * 2 + sw * 4 } }, (ctx, life) => {
+  s.draw({ at, out, outDur: 0.2, dur, enter: 'none', overlap: true, box: { x, y, w: rx * 2 + sw * 4, h: ry * 2 + sw * 4 } }, (ctx, life) => {
     const p = s.ease.outQuart(life.p);
     ctx.save();
     ctx.strokeStyle = color;
@@ -175,3 +175,75 @@ function bigCount(s, value, { from = 0, x = L, y, size = 240, color = INK, prefi
   return s.number(value, { from, x, y, size, color, prefix, suffix, decimals, at, out, dur, align: 'left', valign: 'top', font: 'display' });
 }
 // ---- end of brand helpers ----
+
+// ---- Series 2 helpers (30 to 45 second videos, PLAN.md) ----
+// New functions only; the first batch's helpers above are unchanged.
+
+// A small label above the headline: a square in the book's color, then the text.
+function kicker(s, n, str, { y = TOP, at = -1 } = {}) {
+  const c = n ? BOOKS[n].color : INK;
+  rect(s, { x: L, y: y + 4, w: 34, h: 34, color: c, at });
+  small(s, str, { x: L + 52, y: y + 21, size: 40, color: INK, at });
+}
+
+// One line of a worked calculation: label on the left, value on the right.
+function calcRow(s, label, value, { y, at, out, color = INK, valueColor = INK, size = 56, labelSize = 42 }) {
+  small(s, label, { x: L, y, size: labelSize, color, at, out });
+  return s.text(value, { x: R, y, align: 'right', size, font: 'display', color: valueColor, at, out, outDur: 0.2, sfx: false });
+}
+
+// A colored block with a small label on top and a large value under it.
+function statBlock(s, { x = L, y, w = W, h = 240, color = GREEN, label, value, at, out, textColor = CREAM, valueSize = 110, grow = true }) {
+  rect(s, { x, y, w, h, color, at, out, grow, sfx: at === -1 ? null : 'pop' });
+  const t = at === -1 ? -1 : s.time(at) + 0.2;
+  small(s, label, { x: x + 32, y: y + 54, size: 42, color: textColor, at: t, out });
+  s.text(value, { x: x + 32, y: y + 96, align: 'left', valign: 'top', size: valueSize, font: 'display', color: textColor, at: t, out, outDur: 0.2, sfx: false });
+}
+
+// A reader quote in serif, with the name, job and the free-copy line under it.
+function readerQuote(s, str, who, job, { y, at, size = 52, n }) {
+  const c = n ? BOOKS[n].color : RED;
+  rect(s, { x: L, y, w: 12, h: 60, color: c, at });
+  const q = serif(s, str, { x: L, y: y + 90, size, color: INK, weight: 600, valign: 'top', at });
+  const by = q.bottom + 40;
+  small(s, `${who}, ${job}`, { y: by + 20, size: 40, color: INK, at });
+  small(s, 'Received a free copy before launch', { y: by + 76, size: 34, color: GREY, at });
+  return by + 100;
+}
+
+// Where it is in the book: cover, chapter line, worksheet line.
+function inTheBook(s, n, chapter, extra, { y = TOP + 40, at = 0, extraAt }) {
+  cover(s, n, { x: L + 190, y: y + 246, w: 380, at });
+  const tx = L + 420;
+  small(s, `Book ${n}`, { x: tx, y: y + 40, size: 44, color: GREY, at });
+  serif(s, BOOKS[n].title, { x: tx, y: y + 84, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at });
+  rule(s, { y: y + 560, at: s.time(at) + 0.3 });
+  serif(s, chapter, { x: L, y: y + 600, size: 52, weight: 600, color: INK, valign: 'top', at: s.time(at) + 0.4 });
+  if (extra) serif(s, extra, { x: L, y: y + 780, size: 50, color: BODY, valign: 'top', at: extraAt ?? s.time(at) + 0.8 });
+}
+
+// End card for one book. No guarantee line: the store refunds within 14 days
+// only if the ebook has not been downloaded (owner's rule, Dec 13).
+function endBook2(s, n) {
+  s.camera([]);
+  s.image('assets/logo.png', { x: CX, y: 320, w: 520, frame: 'none', radius: 0, shadow: false, at: -1 });
+  cover(s, n, { x: CX, y: 680, w: 380, at: 0.1 });
+  head(s, '$40 · PDF ebook', { y: 965, size: 72, align: 'center', x: CX, at: 0.35 });
+  serif(s, 'Or all three books in The Money Set: $90', { x: CX, y: 1092, size: 42, align: 'center', weight: 600, at: 0.6 });
+  serif(s, 'Instant PDF download\nRead a free chapter first', { x: CX, y: 1178, size: 36, align: 'center', color: GREY, at: 0.8 });
+  small(s, 'marginandmodel.com', { x: CX, y: 1264, size: 62, color: RED, align: 'center', at: 0.9 });
+  s.sfx('pop', 0.1, { gain: 0.5 });
+}
+
+// End card for The Money Set.
+function endSet2(s) {
+  s.camera([]);
+  s.image('assets/logo.png', { x: CX, y: 320, w: 520, frame: 'none', radius: 0, shadow: false, at: -1 });
+  s.image('assets/money-set-mockup.jpg', { x: CX, y: 645, w: 480, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  serif(s, 'The Money Set: three PDF ebooks on the money side of a business', { x: CX, y: 958, size: 42, align: 'center', weight: 600, at: 0.35 });
+  head(s, '$90 for all three books', { y: 1040, size: 60, align: 'center', x: CX, at: 0.55 });
+  serif(s, 'Worksheet Pack included · Instant PDF download\nRead a free chapter first', { x: CX, y: 1168, size: 36, align: 'center', color: GREY, at: 0.75 });
+  small(s, 'marginandmodel.com', { x: CX, y: 1262, size: 60, color: RED, align: 'center', at: 0.9 });
+  s.sfx('pop', 0.1, { gain: 0.5 });
+}
+// ---- end of series 2 helpers ----

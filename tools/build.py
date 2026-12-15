@@ -89,6 +89,7 @@ def build(slug: str) -> None:
     cfg = dict(BASE)
     cfg.update(meta)
     layout = cfg.pop("layout", None)
+    cfg.pop("product", None)  # series 2 bookkeeping, not an explainroo setting
     square = layout in ("square", "4x5")  # both reuse the 9:16 layout, mapped
     if square:
         cfg["size"] = {"square": "1:1", "4x5": "4:5"}[layout]

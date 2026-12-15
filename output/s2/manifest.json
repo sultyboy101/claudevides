@@ -1,0 +1,53 @@
+[
+  {
+    "name": "b1-break-even-9x16",
+    "slug": "s2-b1-break-even",
+    "title": "Break-even: how many meals before a profit",
+    "product": "Book 1",
+    "words": 79,
+    "script": "How many meals must a food truck sell before it makes a single dollar? Jordan sells each meal for $14. After food, card fees and propane, $8.28 is left toward the fixed costs. Those fixed costs are $6,500 a month, however many meals Jordan sells. Divide one by the other and you get 786 meals a month. Sell one fewer, and Jordan loses 20 cents. Book 1 shows it step by step, with a worksheet for your own numbers.",
+    "duration": 40.63,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.0,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
+  },
+  {
+    "name": "b1-cash-forecast-9x16",
+    "slug": "s2-b1-cash-forecast",
+    "title": "The week a profitable bakery runs low on cash",
+    "product": "Book 1",
+    "words": 80,
+    "script": "Hearth Bakery makes a profit. Its cash still drops to $4,640 in week 12. Rosa plans the next 13 weeks of cash, one week at a time. Her minimum is $10,000. Week 6 brings an $18,000 shop refit. Then in week 12, payroll, draws and monthly bills all land at once. So Rosa asks the shopfitter to split the payment. Now the lowest point is $13,640, above her minimum. Book 1 has a blank 13-week forecast for your own business.",
+    "duration": 42.73,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.0,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
+  },
+  {
+    "name": "b1-early-pay-discount-9x16",
+    "slug": "s2-b1-early-pay-discount",
+    "title": "What a 2% early-payment discount really costs",
+    "product": "Book 1",
+    "words": 79,
+    "script": "Would you borrow money at 37% a year? An early-payment discount can cost about that. Terms of 2/10, net 30 let a customer take 2% off for paying within 10 days, instead of 30. You give up 2% to be paid 20 days sooner. Repeat that across a year, and it works out to 37.2%. If your line of credit costs less than that, think twice before you offer the discount. Book 1 shows the formula step by step.",
+    "duration": 37.67,
+    "size": "1080x1920",
+    "fps": "30/1",
+    "video": "h264",
+    "audio": "aac",
+    "lufs": -14.0,
+    "understood": 100,
+    "verify": "passed",
+    "in_range": true
+  }
+]
