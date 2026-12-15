@@ -37,6 +37,7 @@ Each video has three files next to it: the `.mp4`, a `.cover.jpg` thumbnail and 
 - `FREE-CHAPTER-EMAILS.md`: your free chapter has no email capture today. This puts a form in front of it and adds a five-email sequence that turns chapter readers into buyers.
 - `CRO-REVIEW.md`: a conversion review of your homepage and The Money Set page from phone screenshots. Five quick wins, all on the product page: get "Add to cart" onto the first screen, show the $30 saving and the Worksheet Pack at the price, soften the refund warning under the button, and put proof before the free-chapter link.
 - `output/site-tools/`: two free calculators for your site (markup and margin; add-on loan true cost), each a single tested HTML file that points to its book. The README explains how to add them to WordPress.
+- `articles/`: two search articles to publish beside the calculators: markup vs margin (with the price for the margin you want), and why an add-on loan at "just 5%" can cost the most. Each has a title tag, meta description and what it adds over the current top results.
 - `LAUNCH-CHECKLIST.md`: what your store runs (WooCommerce, Blocks checkout, Meta's own plugin), how to prove a purchase reaches Meta exactly once, and how to run the first paid test.
 - `.agents/product-marketing.md` (repo root): the shared context your marketing skills read first, drafted from the brief and handoff, with gaps marked "to confirm".
 
