@@ -21,9 +21,21 @@ SETS = [  # (label, test on the file name, note)
 
 HEAD = """# Morning report: Margin & Model videos
 
+## Your next five steps
+
+1. **Fix the first phone screen of The Money Set page** (about 30 minutes in WooCommerce). Put "Add to cart" right under the price, show the $30 saving and the Worksheet Pack there, and soften the refund warning under the button. See `marketing/CRO-REVIEW.md`, quick wins 1 to 5.
+2. **Prove a purchase reaches Meta once** (about 10 minutes, plus a $40 order you refund). See `marketing/LAUNCH-CHECKLIST.md`, steps 1 to 3. Don't buy ads until this passes.
+3. **Put an email form in front of the free chapter** and load the five emails. See `marketing/FREE-CHAPTER-EMAILS.md`.
+4. **Start the first paid test:** `markup-margin-motion-15s` against `markup-margin-15s`, using the 4:5 files in the feed and 9:16 in Reels and Stories, with UTM tags on every link. See `marketing/POSTING-KIT.md`, paid test 4.
+5. **Post one video a day for two weeks,** in the order in `marketing/POSTING-KIT.md`, with the carousels on Instagram and LinkedIn.
+
+Two decisions only you can make:
+- Which measure Book 3 uses for the 6.9% example (12.3% matches APR).
+- Whether the four extra reader quotes on your site may be used in ads.
+
 ## Summary
 
-There are {nvid} finished videos ({mins} minutes) and {nstatic} static image ads in `output/`. Every video passed the checks below. Everything uses only the facts, prices and reader stories in `video-brief.md`.
+There are {nvid} finished videos ({mins} minutes) and {nstatic} static image ads in `output/`. Every video passed the checks below. Every video, static ad and carousel uses only the facts, prices and reader stories in `video-brief.md`. The marketing documents also use facts from your live site, marked *(site)*.
 
 {sets}
 | Static image ads (PNG) | {nstatic} | Seven topics, each in 9:16, 4:5 and 1:1, in `output/static/` |
