@@ -1,18 +1,13 @@
 # Reader story: Rachel D., event planner
 
-## hook {lead=0 hold=0.8}
-Rachel's event business made a profit every month, [#bills] and still struggled to pay the bills.
+## hook {lead=0 hold=0.7}
+Making a profit every month, [#short] but still struggling to pay the bills? [#rachel] That was Rachel's event business.
 
-## quote {hold=0.8}
-Book 1 explained why. [#steps] The part on getting paid faster had steps Rachel used the same week.
+## quote {hold=0.7}
+Book 1 showed why. [#steps] The part on getting paid faster had steps Rachel used the same week.
 
-## change {hold=0.8}
-Now Rachel invoices the day each event ends, [#deposit] and big bookings need a deposit.
+## change {hold=0.9}
+Now Rachel invoices the day each event ends, [#deposit] and big bookings need a deposit. [#day] Every day an invoice waits adds a day before you get paid.
 
-## rule {hold=0.9}
-As the book puts it, [#day] every day an invoice waits to be sent adds a day before you get paid.
-
-## book {hold=0.9}
-Rachel received a free copy before launch. [#title] Book 1 is Business Finance and Cash Flow Made Clear.
-
-## end {min=2.6}
+## cta {hold=1.8}
+The book is [#title] Business Finance and Cash Flow Made Clear, [#price] a $40 PDF ebook on reading your numbers and managing cash. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

@@ -251,19 +251,64 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 02. Book 1, chapter 12: the yearly cost of 2/10, net 30.
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 02. Book 1, chapter 12: the yearly cost of 2/10, net 30.
 // 2 / 98 x 365 / 20 = 37.2% a year (section 12.2, "Early-Payment Discounts").
 
 const DAY = (d) => L + (W * d) / 30;
-const KICK = 'Book 1 · Getting paid';
+const KICK = 'Early-payment discounts';
 
 export default {
   hook(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
-    head(s, 'Borrow at *37%* a year?', { y: TOP + 80, size: 112, at: -1 });
-    statBlock(s, { y: 640, h: 300, color: MUSTARD, textColor: INK, label: 'Early-payment discount', value: '2% off', valueSize: 140, at: '#offer' });
-    s.text('Small on the invoice.\nLarge over a year.', { x: L, y: 1050, align: 'left', valign: 'top', size: 52, font: 'body', weight: 600, color: INK, at: 'cost', sfx: false, lineHeight: 1.3 });
+    head(s, 'A *2%* discount can cost you *37%* a year', { y: TOP + 80, size: 96, at: -1 });
+    statBlock(s, { y: 760, h: 280, color: MUSTARD, textColor: INK, label: 'Pay early, take', value: '2% off', valueSize: 140, at: 0.5 });
+    s.text('Small on the invoice.\nLarge over a year.', { x: L, y: 1110, align: 'left', valign: 'top', size: 52, font: 'body', weight: 600, color: INK, at: '#cost', sfx: false, lineHeight: 1.3 });
   },
 
   terms(s) {
@@ -296,27 +341,11 @@ export default {
     }
     small(s, 'About 18 of those stretches a year', { y: 870, size: 42, color: INK, at: s.time('#year') + 0.6 });
     bigCount(s, 37.2, { from: 2, decimals: 1, suffix: '%', y: 930, size: 220, color: RED, at: '#rate', dur: 1.1 });
-    small(s, '2 ÷ 98 × 365 ÷ 20 = 37.2% a year', { y: 1230, size: 42, color: GREY, at: s.time('#rate') + 1.0 });
+    small(s, '2 ÷ 98 × 365 ÷ 20 = 37.2% a year', { y: 1180, size: 42, color: GREY, at: s.time('#rate') + 1.0 });
+    small(s, 'Borrowing costs less? Think twice.', { y: 1250, size: 42, color: INK, at: s.time('#rate') + 1.4 });
   },
 
-  compare(s) {
-    s.camera([]);
-    kicker(s, 1, KICK, { at: -1 });
-    head(s, 'Check your *line of credit* first.', { y: TOP + 80, size: 96, mark: GREEN, at: 0 });
-    pctBar(s, { y: 680, pct: 37.2, pt: 22, color: RED, text: '37.2%', label: 'Offering 2/10, net 30', at: 0.3 });
-    small(s, 'Your line of credit', { y: 930, size: 38, color: INK, at: 'credit' });
-    rect(s, { x: L, y: 966, w: 260, h: 140, color: SAND, at: 'credit', grow: true, overlap: true });
-    small(s, 'Your rate', { x: L + 28, y: 1036, size: 46, color: INK, at: 'credit' });
-    s.icon('scale', { x: R - 90, y: 1036, size: 130, color: INK, at: '#think' });
-    serif(s, 'If it costs less, think twice.', { x: L, y: 1200, size: 50, weight: 600, color: INK, at: '#think' });
-  },
-
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 1, 'Chapter 12: Managing Cash Day to Day', 'Section 12.3 runs the same formula from the buyer’s side.', { at: 0, extraAt: '#buyer' });
-  },
-
-  end(s) {
-    endBook2(s, 1);
+  cta(s) {
+    ctaBook(s, 1);
   },
 };

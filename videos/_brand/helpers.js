@@ -247,3 +247,48 @@ function endSet2(s) {
   s.sfx('pop', 0.1, { gain: 0.5 });
 }
 // ---- end of series 2 helpers ----
+
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----

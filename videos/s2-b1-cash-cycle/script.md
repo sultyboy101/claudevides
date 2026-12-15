@@ -1,18 +1,13 @@
 # 80 days of your own cash, tied up
 
-## hook {lead=0 hold=0.8}
-How long is your cash tied up before it comes back? [#eighty] For Northgate Supply, *80* days.
+## hook {lead=0 hold=0.7}
+How long is your cash tied up before it comes back? [#name] That's your *cash conversion cycle*. [#eighty] For Northgate Supply, it's *80* days.
 
-## stock {hold=0.8}
-Stock sits on the shelf for about *87* days. [#pay] Then customers take about *38* days to pay.
-
-## supplier {hold=0.9}
-Northgate pays its suppliers after about *45* days, [#gap] so for the other 80, its own cash is paying for the stock.
+## cycle {hold=0.7}
+Stock sits for about *87* days, [#pay] customers take about *38* days to pay, [#sup] and Northgate pays its suppliers after *45*.
 
 ## release {hold=0.9}
-Faster collections and leaner stock [#free] would free about *$92,100*, more than a full year of profit.
+Faster collections and leaner stock would free about *$92,100*.
 
-## book {hold=0.9}
-Book 1 shows how to measure [#own] your own cycle.
-
-## end {min=2.6}
+## cta {hold=1.8}
+Measure your own with [#title] Business Finance and Cash Flow Made Clear, [#price] a $40 PDF ebook on reading your numbers and managing cash. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

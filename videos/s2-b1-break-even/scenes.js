@@ -32,9 +32,9 @@ const BOOKS = {
 // A flat, square rectangle, no shadow. grow: true grows it from the left edge.
 // stroke draws an ink outline (like the bars in the brand examples).
 // grow: 'up' grows it from the bottom edge instead.
-function rect(s, { x, y, w, h, color, at, out, grow = false, dur = 0.45, stroke = null, sw = 4, sfx = null }) {
+function rect(s, { x, y, w, h, color, at, out, grow = false, dur = 0.45, stroke = null, sw = 4, sfx = null, overlap = false }) {
   s.draw(
-    { at, out, outDur: 0.2, dur: grow === 'up' ? Math.max(dur, 0.7) : dur, enter: grow ? 'none' : 'fade', box: { x: x + w / 2, y: y + h / 2, w, h } },
+    { at, out, outDur: 0.2, dur: grow === 'up' ? Math.max(dur, 0.7) : dur, enter: grow ? 'none' : 'fade', overlap, box: { x: x + w / 2, y: y + h / 2, w, h } },
     (ctx, life) => {
       const p = grow ? s.ease.outQuart(life.p) : 1;
       const ww = grow === 'up' ? w : Math.max(1, w * p);
@@ -130,7 +130,7 @@ function pctBar(s, { y, pct, pt, color, text, label, at, out, textColor = CREAM 
 // A hand-drawn ellipse that draws itself on around a key number, with a
 // scribble sound. x, y is the center; rx, ry the radii.
 function drawCircle(s, { x, y, rx, ry, at, out, color = RED, sw = 9, dur = 0.55 }) {
-  s.draw({ at, out, outDur: 0.2, dur, enter: 'none', box: { x, y, w: rx * 2 + sw * 4, h: ry * 2 + sw * 4 } }, (ctx, life) => {
+  s.draw({ at, out, outDur: 0.2, dur, enter: 'none', overlap: true, box: { x, y, w: rx * 2 + sw * 4, h: ry * 2 + sw * 4 } }, (ctx, life) => {
     const p = s.ease.outQuart(life.p);
     ctx.save();
     ctx.strokeStyle = color;
@@ -215,14 +215,14 @@ function readerQuote(s, str, who, job, { y, at, size = 52, n }) {
 }
 
 // Where it is in the book: cover, chapter line, worksheet line.
-function inTheBook(s, n, chapter, extra, { y = 300, at = 0, extraAt }) {
-  cover(s, n, { x: L + 150, y: y + 210, w: 300, at });
-  const tx = L + 340;
-  small(s, `Book ${n}`, { x: tx, y: y + 40, size: 42, color: GREY, at });
-  serif(s, BOOKS[n].title, { x: tx, y: y + 80, size: 44, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at });
-  rule(s, { y: y + 470, at: s.time(at) + 0.3 });
-  serif(s, chapter, { x: L, y: y + 510, size: 46, color: INK, valign: 'top', at: s.time(at) + 0.4 });
-  if (extra) serif(s, extra, { x: L, y: y + 660, size: 46, color: BODY, valign: 'top', at: extraAt ?? s.time(at) + 0.8 });
+function inTheBook(s, n, chapter, extra, { y = TOP + 40, at = 0, extraAt }) {
+  cover(s, n, { x: L + 190, y: y + 246, w: 380, at });
+  const tx = L + 420;
+  small(s, `Book ${n}`, { x: tx, y: y + 40, size: 44, color: GREY, at });
+  serif(s, BOOKS[n].title, { x: tx, y: y + 84, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at });
+  rule(s, { y: y + 560, at: s.time(at) + 0.3 });
+  serif(s, chapter, { x: L, y: y + 600, size: 52, weight: 600, color: INK, valign: 'top', at: s.time(at) + 0.4 });
+  if (extra) serif(s, extra, { x: L, y: y + 780, size: 50, color: BODY, valign: 'top', at: extraAt ?? s.time(at) + 0.8 });
 }
 
 // End card for one book. No guarantee line: the store refunds within 14 days
@@ -251,65 +251,96 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 01. Book 1, chapter 7: Jordan's food truck break-even.
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 01. Book 1, chapter 7: Jordan's food truck break-even.
 // $14 a meal, $5.72 variable, $8.28 contribution, $6,500 fixed: 786 meals.
 
 const VAR_W = (W * 5.72) / 14;
+const KICK = 'Break-even point';
 
 export default {
   hook(s) {
     s.camera([]);
-    kicker(s, 1, 'Book 1 · Break-even', { at: -1 });
-    head(s, 'How many meals before a *single dollar*?', { y: TOP + 80, size: 100, at: -1 });
-    s.icon('truck', { x: CX, y: 860, size: 300, color: INK, at: 0.4 });
-    head(s, '*?* meals a month', { y: 1080, size: 96, align: 'center', x: CX, at: 'single' });
+    kicker(s, 1, KICK, { at: -1 });
+    head(s, 'How many sales before your *first dollar*?', { y: TOP + 80, size: 88, at: -1 });
+    s.text('?', { x: CX, y: 925, size: 320, font: 'display', color: RED, at: 0.4, out: '#name', outDur: 0.2, sfx: false });
+    rect(s, { x: L, y: 760, w: W, h: 330, color: GREEN, at: '#name', grow: true, sfx: 'pop' });
+    s.text('Break-even point', { x: L + 40, y: 830, align: 'left', size: 70, font: 'display', color: CREAM, at: s.time('#name') + 0.2, sfx: false });
+    serif(s, 'The sales that cover every cost.\nProfit starts after it.', { x: L + 40, y: 910, size: 46, color: CREAM, valign: 'top', at: s.time('#name') + 0.5 });
   },
 
   price(s) {
     s.camera([]);
-    kicker(s, 1, 'Book 1 · Break-even', { at: -1 });
-    head(s, 'Each meal sells for *$14*.', { y: TOP + 80, size: 96, mark: GREEN, at: 0 });
-    small(s, 'Price $14', { y: 600, size: 40, color: INK, at: 0.2 });
-    rect(s, { x: L, y: 640, w: W, h: 200, stroke: INK, at: 0.2 });
-    rect(s, { x: L, y: 640, w: VAR_W, h: 200, color: SAND, at: '#var', grow: true });
-    small(s, '$5.72', { x: L + 28, y: 740, size: 52, color: INK, at: s.time('#var') + 0.3 });
-    rect(s, { x: L + VAR_W, y: 640, w: W - VAR_W, h: 200, color: GREEN, at: '#cm', grow: true, sfx: 'pop' });
-    small(s, '$8.28', { x: L + VAR_W + (W - VAR_W) / 2, y: 740, size: 60, color: CREAM, align: 'center', at: '$8.28' });
+    kicker(s, 1, KICK, { at: -1 });
+    head(s, "Jordan's food truck", { y: TOP + 80, size: 92, at: 0 });
+    s.icon('truck', { x: R - 80, y: TOP + 300, size: 150, color: INK, at: 0.2 });
+    small(s, 'Each meal sells for $14', { y: 600, size: 42, color: INK, at: '#var' });
     rect(s, { x: L, y: 640, w: W, h: 200, stroke: INK, at: '#var' });
-    calcRow(s, 'Food, card fees, propane', '$5.72', { y: 930, at: s.time('#var') + 0.3, size: 52 });
-    rule(s, { y: 985, color: SAND, at: '$8.28' });
-    calcRow(s, 'Left for fixed costs', '$8.28', { y: 1040, at: '$8.28', valueColor: GREEN, size: 52 });
-    s.text('The book calls this the *contribution margin*.', { x: L, y: 1190, align: 'left', size: 46, font: 'body', weight: 600, color: INK, mark: GREEN, maxWidth: W, at: 'fixed', sfx: false });
-  },
-
-  fixed(s) {
-    s.camera([]);
-    kicker(s, 1, 'Book 1 · Break-even', { at: -1 });
-    head(s, 'Fixed costs don’t move.', { y: TOP + 80, size: 96, at: 0 });
-    statBlock(s, { y: 560, h: 270, color: INK, label: 'Fixed costs each month', value: '$6,500', at: '$6,500' });
-    calcRow(s, '10 meals sold', '$6,500', { y: 950, at: '#same' });
-    rule(s, { y: 1010, color: SAND, at: '#same' });
-    calcRow(s, '1,000 meals sold', '$6,500', { y: 1070, at: 'meals' });
+    rect(s, { x: L, y: 640, w: VAR_W, h: 200, color: SAND, at: '#cm', grow: true });
+    small(s, '$5.72', { x: L + 28, y: 740, size: 52, color: INK, at: s.time('#cm') + 0.2 });
+    rect(s, { x: L + VAR_W, y: 640, w: W - VAR_W, h: 200, color: GREEN, at: s.time('#cm') + 0.3, grow: true, sfx: 'pop' });
+    small(s, '$8.28', { x: L + VAR_W + (W - VAR_W) / 2, y: 740, size: 60, color: CREAM, align: 'center', at: s.time('#cm') + 0.5 });
+    rect(s, { x: L, y: 640, w: W, h: 200, stroke: INK, at: '#cm', overlap: true });
+    calcRow(s, 'Food, card fees, propane', '$5.72', { y: 930, at: 'food#2', size: 52 });
+    rule(s, { y: 985, color: SAND, at: 'food#2' });
+    calcRow(s, 'Left for fixed costs', '$8.28', { y: 1040, at: 'propane', valueColor: GREEN, size: 52 });
   },
 
   divide(s) {
     s.camera([]);
-    kicker(s, 1, 'Book 1 · Break-even', { at: -1 });
-    head(s, '$6,500 ÷ *$8.28*', { y: TOP + 80, size: 80, mark: GREEN, at: 0 });
-    bigCount(s, 786, { from: 0, y: 560, size: 280, at: '#result', dur: 1.2 });
-    small(s, 'meals a month to break even', { y: 905, size: 46, color: INK, at: 'meals' });
-    drawCircle(s, { x: 400, y: 690, rx: 320, ry: 165, at: 'month', color: RED });
-    calcRow(s, '785 meals', '−$0.20', { y: 1060, at: '#check', valueColor: RED });
-    rule(s, { y: 1120, color: SAND, at: '#check' });
-    calcRow(s, '786 meals', '+$8.08', { y: 1180, at: s.time('cents') + 0.3, valueColor: GREEN });
+    kicker(s, 1, KICK, { at: -1 });
+    statBlock(s, { y: TOP + 80, h: 220, color: INK, label: 'Fixed costs each month', value: '$6,500', valueSize: 100, at: 0.1 });
+    small(s, '$6,500 ÷ $8.28 =', { y: 640, size: 52, color: INK, at: '#result' });
+    bigCount(s, 786, { from: 0, y: 690, size: 280, color: GREEN, at: s.time('#result') + 0.3, dur: 1.2 });
+    small(s, 'meals a month to break even', { y: 1030, size: 46, color: INK, at: 'meals' });
+    calcRow(s, 'Sell 785 meals', '−$0.20', { y: 1170, at: s.time('meals') + 1.2, valueColor: RED });
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 1, 'Chapter 7: Break-Even, How Much You Need to Sell', 'Worksheet B.2: work out your own break-even point', { at: 0, extraAt: '#ws' });
-  },
-
-  end(s) {
-    endBook2(s, 1);
+  cta(s) {
+    ctaBook(s, 1);
   },
 };

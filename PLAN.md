@@ -66,3 +66,47 @@ From `output/REPORT.md` and the old `video.json` and `script.md` files:
 - Book 1: Felix N.'s break-even worksheet; depreciation on Sam's $18,000 cart.
 - Book 2: rye earns $70.80 an oven hour, buns $46.40; Hearth's Bread Club.
 - Book 3: Northgate's warehouse at $1,000,000 has a negative NPV; Maria's upfront retainer.
+
+# Remake (Dec 15): hook first, spoken CTA, one folder
+
+Branch `claude/videos-remake-hooks-cta`. Same 24 topics, same look and pacing (voice at pace 1.0), with three fixes from the owner's review of the first Series 2 render.
+
+## What went wrong in the first Series 2 render
+
+1. Most videos opened on a character's numbers ("Rosa sells her sourdough for $8 a loaf") without saying what the video was about or why the viewer should care.
+2. The ending only said "Book 2 shows how..." and then showed a silent end card. The voice never said the book's title, what it is, the price or where to get it.
+3. Each MP4 sat in `output/s2/` between its cover and caption files, so the videos were hard to find.
+
+## Rules for the remake
+
+- The first line states the topic or a hook, whichever is stronger for that video, and talks to the viewer ("you", "your business"). The topic is on screen from the first frame, so it works with the sound off.
+- Every video ends with a spoken CTA scene: the book's full title, "a $40 PDF ebook on ...", and "Read a free chapter at marginandmodel.com". The Money Set videos say "all three PDF ebooks ... for $90". The screen shows the same words as they are said (cover, title, price, subject, URL). No silent end card.
+- The body keeps one worked example and at most about five spoken figures, so the video still fits in 30 to 45 seconds with the longer opening and ending.
+- MP4s go to `final-videos/`, numbered 01 to 24, and nothing else goes in that folder except `details/` (covers, caption text, frame sheets, manifest).
+
+## Remake checklist
+
+- [x] 01 `s2-b1-break-even` → `final-videos/01-book1-break-even.mp4`
+- [x] 02 `s2-b1-early-pay-discount` → `final-videos/02-book1-early-pay-discount.mp4`
+- [x] 03 `s2-b1-cash-forecast` → `final-videos/03-book1-cash-forecast.mp4`
+- [x] 04 `s2-b1-drop-wholesale` → `final-videos/04-book1-drop-wholesale.mp4`
+- [x] 05 `s2-b1-cash-cycle` → `final-videos/05-book1-cash-cycle.mp4`
+- [x] 06 `s2-b1-reader-rachel` → `final-videos/06-book1-reader-rachel.mp4`
+- [ ] 07 `s2-b2-full-cost` → `final-videos/07-book2-full-cost.mp4`
+- [ ] 08 `s2-b2-landed-cost` → `final-videos/08-book2-landed-cost.mp4`
+- [ ] 09 `s2-b2-value-pricing` → `final-videos/09-book2-value-pricing.mp4`
+- [ ] 10 `s2-b2-price-rise` → `final-videos/10-book2-price-rise.mp4`
+- [ ] 11 `s2-b2-reader-carlos` → `final-videos/11-book2-reader-carlos.mp4`
+- [ ] 12 `s2-b2-price-waterfall` → `final-videos/12-book2-price-waterfall.mp4`
+- [ ] 13 `s2-b3-now-or-later` → `final-videos/13-book3-now-or-later.mp4`
+- [ ] 14 `s2-b3-reader-tobias` → `final-videos/14-book3-reader-tobias.mp4`
+- [ ] 15 `s2-b3-extra-payment` → `final-videos/15-book3-extra-payment.mp4`
+- [ ] 16 `s2-b3-refinance` → `final-videos/16-book3-refinance.mp4`
+- [ ] 17 `s2-b3-lease-or-buy` → `final-videos/17-book3-lease-or-buy.mp4`
+- [ ] 18 `s2-b3-loan-or-share` → `final-videos/18-book3-loan-or-share.mp4`
+- [ ] 19 `s2-ms-start-here` → `final-videos/19-money-set-start-here.mp4`
+- [ ] 20 `s2-ms-the-businesses` → `final-videos/20-money-set-the-businesses.mp4`
+- [ ] 21 `s2-ms-free-chapter` → `final-videos/21-money-set-free-chapter.mp4`
+- [ ] 22 `s2-ms-three-questions` → `final-videos/22-money-set-three-questions.mp4`
+- [ ] 23 `s2-ms-inside-a-chapter` → `final-videos/23-money-set-inside-a-chapter.mp4`
+- [ ] 24 `s2-ms-who-its-for` → `final-videos/24-money-set-who-its-for.mp4`

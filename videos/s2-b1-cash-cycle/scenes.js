@@ -251,11 +251,56 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 05. Book 1, chapter 12.1: Northgate's cash conversion cycle.
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 05. Book 1, chapter 12.1: Northgate's cash conversion cycle.
 // Inventory days 87.4 + DSO 37.7 - DPO 44.9 = 80.2 days. Targets DSO 32 and
 // inventory days 75 release about $92,100 (more than a year of net income).
 
-const KICK = 'Book 1 · Cash cycle';
+const KICK = 'Cash conversion cycle';
 const D = (d) => L + (W * d) / 125.1;
 const Y = 700, H = 150;
 
@@ -272,53 +317,41 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
-    head(s, 'How long is your cash *tied up*?', { y: TOP + 80, size: 100, at: -1 });
-    bigCount(s, 80, { from: 0, y: 700, size: 300, color: RED, at: '#eighty', dur: 1.1 });
-    small(s, 'days', { x: L, y: 1010, size: 72, color: RED, at: '#eighty' });
-    s.icon('package', { x: R - 120, y: 1170, size: 160, color: INK, at: 0.5 });
-    serif(s, 'Northgate Supply, a distributor you follow through Book 1', { x: L, y: 1170, size: 40, color: BODY, maxWidth: W - 280, at: 0.5 });
+    head(s, 'How long is your cash *tied up*?', { y: TOP + 80, size: 92, at: -1 });
+    s.icon('hourglass', { x: CX, y: 930, size: 260, color: INK, at: 0.4, out: '#name' });
+    rect(s, { x: L, y: 680, w: W, h: 150, color: INK, at: '#name', grow: true, sfx: 'pop' });
+    s.text('Cash conversion cycle', { x: L + 36, y: 755, align: 'left', size: 56, font: 'display', color: CREAM, at: s.time('#name') + 0.2, sfx: false });
+    bigCount(s, 80, { from: 0, y: 870, size: 260, color: RED, at: '#eighty', dur: 1.0 });
+    small(s, 'days at Northgate Supply', { x: L, y: 1170, size: 52, color: RED, at: '#eighty' });
   },
 
-  stock(s) {
+  cycle(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
-    head(s, 'Shelf, then *invoice*', { y: TOP + 80, size: 100, at: 0 });
+    head(s, 'Where the *80 days* come from', { y: TOP + 80, size: 92, at: 0 });
     track(s, { at: 0.2, stockAt: '87', custAt: '#pay' });
-    serif(s, 'Stock waits about 87 days to sell.\nCustomers take about 38 days to pay.', { x: L, y: 960, size: 46, valign: 'top', color: INK, at: s.time('#pay') + 0.8 });
-  },
-
-  supplier(s) {
-    s.camera([]);
-    kicker(s, 1, KICK, { at: -1 });
-    head(s, 'Suppliers wait *45 days*.', { y: TOP + 80, size: 100, mark: GREEN, at: 0 });
-    track(s, {});
-    rect(s, { x: L, y: Y + H + 30, w: D(44.9) - L, h: 90, color: GREEN, at: '45', grow: true, sfx: 'pop' });
-    s.text('45', { x: L + 20, y: Y + H + 75, align: 'left', size: 46, font: 'display', color: CREAM, at: s.time('45') + 0.2, sfx: false });
-    small(s, 'Suppliers paid', { x: L, y: Y + H + 160, size: 38, color: GREEN, at: '45' });
-    rect(s, { x: D(44.9), y: Y + H + 30, w: R - D(44.9), h: 90, color: RED, at: '#gap', grow: true, sfx: 'pop' });
-    s.text('80 days', { x: D(44.9) + 20, y: Y + H + 75, align: 'left', size: 46, font: 'display', color: CREAM, at: s.time('#gap') + 0.2, sfx: false });
-    small(s, 'Your own cash', { x: R, y: Y + H + 160, size: 38, color: RED, align: 'right', at: '#gap' });
-    small(s, '87.4 + 37.7 − 44.9 = 80.2 days', { y: 1160, size: 46, color: INK, at: s.time('#gap') + 1.2 });
+    rect(s, { x: L, y: Y + H + 30, w: D(44.9) - L, h: 90, color: GREEN, at: '#sup', grow: true, sfx: 'pop' });
+    s.text('45', { x: L + 20, y: Y + H + 75, align: 'left', size: 46, font: 'display', color: CREAM, at: s.time('#sup') + 0.2, sfx: false });
+    small(s, 'Suppliers paid', { x: L, y: Y + H + 160, size: 38, color: GREEN, at: '#sup' });
+    rect(s, { x: D(44.9), y: Y + H + 30, w: R - D(44.9), h: 90, color: RED, at: s.time('45') + 0.6, grow: true, sfx: 'pop' });
+    s.text('80 days', { x: D(44.9) + 20, y: Y + H + 75, align: 'left', size: 46, font: 'display', color: CREAM, at: s.time('45') + 0.8, sfx: false });
+    small(s, 'Your own cash', { x: R, y: Y + H + 160, size: 38, color: RED, align: 'right', at: s.time('45') + 0.8 });
+    small(s, '87.4 + 37.7 − 44.9 = 80.2 days', { y: 1160, size: 46, color: INK, at: s.time('45') + 1.2 });
   },
 
   release(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
     head(s, 'Shorten the *cycle*.', { y: TOP + 80, size: 100, mark: GREEN, at: 0 });
-    calcRow(s, 'Customers pay in', '38 → 32 days', { y: 600, at: 'collections', size: 50 });
-    rule(s, { y: 660, color: SAND, at: 'collections' });
-    calcRow(s, 'Stock on the shelf', '87 → 75 days', { y: 720, at: 'stock', size: 50 });
-    small(s, 'Cash freed', { y: 850, size: 44, color: INK, at: '#free' });
-    bigCount(s, 92100, { from: 0, prefix: '$', y: 890, size: 190, color: GREEN, at: '#free', dur: 1.3 });
-    small(s, 'More than a full year of net income', { y: 1150, size: 44, color: INK, at: 'year' });
+    calcRow(s, 'Customers pay in', '38 → 32 days', { y: 670, at: 'collections', size: 50 });
+    rule(s, { y: 730, color: SAND, at: 'collections' });
+    calcRow(s, 'Stock on the shelf', '87 → 75 days', { y: 790, at: 'stock', size: 50 });
+    small(s, 'Cash freed', { y: 910, size: 44, color: INK, at: 'free' });
+    bigCount(s, 92100, { from: 0, prefix: '$', y: 950, size: 190, color: GREEN, at: 'free', dur: 1.3 });
+    small(s, 'More than a full year of net income', { y: 1200, size: 44, color: INK, at: s.time('free') + 1.4 });
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 1, 'Chapter 12: Managing Cash Day to Day', 'Section 12.1: the cash conversion cycle, with the three measures behind it.', { at: 0, extraAt: '#own' });
-  },
-
-  end(s) {
-    endBook2(s, 1);
+  cta(s) {
+    ctaBook(s, 1);
   },
 };

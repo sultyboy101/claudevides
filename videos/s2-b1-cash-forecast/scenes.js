@@ -251,7 +251,52 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 03. Book 1, chapter 12: Hearth Bakery's 13-week cash forecast
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 03. Book 1, chapter 12: Hearth Bakery's 13-week cash forecast
 // (Tables 12.1 and 12.2). Split refit: $9,000 in week 6 and $9,000 in week 13.
 
 const BEFORE = [26350, 23900, 32300, 25280, 29280, 8480, 16880, 9860, 13860, 11060, 11660, 4640, 15140];
@@ -259,11 +304,11 @@ const AFTER = [26350, 23900, 32300, 25280, 29280, 17480, 25880, 18860, 22860, 20
 const BASE = 1190, SCALE = 520 / 35000, MIN = 10000;
 const GAPB = 12, BW = (W - GAPB * 12) / 13;
 const bx = (i) => L + i * (BW + GAPB);
-const KICK = 'Book 1 · Cash forecast';
+const KICK = '13-week cash forecast';
 
 // The 13 weekly bars. vals: closing cash; from: earlier values to move from;
 // at: when they grow or move; hi: week numbers (1-13) to outline.
-function chart(s, { vals, from = null, at, still = false, hi = [], hiAt, red = true }) {
+function chart(s, { vals, from = null, at, still = false, hi = [], hiAt, red = true, labels = true }) {
   s.draw({ at: still ? -1 : at, dur: from ? 1.0 : 0.9, enter: 'none', box: { x: CX, y: BASE - 260, w: W, h: 520 } }, (ctx, life) => {
     for (let i = 0; i < 13; i++) {
       let v;
@@ -277,7 +322,7 @@ function chart(s, { vals, from = null, at, still = false, hi = [], hiAt, red = t
     ctx.fillStyle = INK;
     ctx.fillRect(L, BASE, W, 4);
   });
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; labels && i < 13; i++) {
     if (i % 2 === 0 || i === 5 || i === 11) small(s, String(i + 1), { x: bx(i) + BW / 2, y: BASE + 36, size: 32, color: GREY, align: 'center', at: -1 });
   }
   for (const wk of hi) ringBar(s, wk, vals, hiAt);
@@ -313,49 +358,35 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
-    head(s, 'Profitable.\nStill short of *cash*.', { y: TOP + 80, size: 100, at: -1 });
-    small(s, 'Cash at the end of week 12', { y: 720, size: 44, color: INK, at: '#dip' });
-    bigCount(s, 4640, { from: 22000, prefix: '$', y: 770, size: 210, color: RED, at: '#dip', dur: 1.3 });
-    s.icon('croissant', { x: R - 110, y: 1130, size: 150, color: MUSTARD, at: 0.6 });
-    serif(s, 'Hearth Bakery, a business you follow through Book 1', { x: L, y: 1130, size: 40, color: BODY, maxWidth: W - 260, at: 0.6 });
+    head(s, 'Profitable, and still *short of cash*?', { y: TOP + 80, size: 84, at: -1 });
+    chart(s, { vals: BEFORE, at: 0.4, red: false });
+    small(s, 'Cash at the end of each week', { y: 648, size: 38, color: GREY, at: 0.4 });
   },
 
-  forecast(s) {
+  dip(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
-    head(s, '13 weeks of *cash*', { y: TOP + 80, size: 96, mark: GREEN, at: 0 });
-    small(s, 'Cash at the end of each week, April to June', { y: 590, size: 38, color: GREY, at: '#weeks' });
-    chart(s, { vals: BEFORE, at: '#weeks', red: false });
+    head(s, "Rosa's bakery", { y: TOP + 80, size: 96, at: 0 });
+    s.icon('croissant', { x: R - 70, y: 580, size: 110, color: MUSTARD, at: 0.2 });
+    chart(s, { vals: BEFORE, still: true, red: false });
+    small(s, 'Week 12: $4,640', { x: L, y: 600, size: 48, color: RED, at: '$4,640' });
+    ringBar(s, 12, BEFORE, '$4,640');
     minLine(s, { at: '#min' });
-  },
-
-  refit(s) {
-    s.camera([]);
-    kicker(s, 1, KICK, { at: -1 });
-    head(s, 'Cash *dips* below the line.', { y: TOP + 80, size: 92, at: 0 });
-    chart(s, { vals: BEFORE, still: true, hi: [6], hiAt: 'refit' });
-    minLine(s, { at: -1 });
-    small(s, 'Week 6: $18,000 refit', { x: L, y: 600, size: 44, color: RED, at: 0.3 });
-    ringBar(s, 12, BEFORE, '#twelve');
-    small(s, 'Week 12: $4,640', { x: L, y: 660, size: 44, color: RED, at: '#twelve' });
   },
 
   fix(s) {
     s.camera([]);
     kicker(s, 1, KICK, { at: -1 });
     head(s, 'Split the *refit*.', { y: TOP + 80, size: 96, mark: GREEN, at: 0 });
-    small(s, 'Refit paid in two halves of $9,000', { y: 600, size: 42, color: INK, at: 'split' });
-    chart(s, { vals: AFTER, from: BEFORE, at: '#split' });
+    chart(s, { vals: BEFORE, still: true, hi: [6], hiAt: 0.4 });
     minLine(s, { at: -1 });
-    small(s, 'Lowest week: $13,640', { x: L, y: 660, size: 44, color: GREEN, at: '$13,640' });
+    small(s, 'Week 6: $18,000 refit', { x: L, y: 500, size: 44, color: RED, at: 0.4 });
+    small(s, 'Paid in two halves of $9,000', { x: L, y: 555, size: 44, color: INK, at: '#split' });
+    chart(s, { vals: AFTER, from: BEFORE, at: s.time('#split') + 0.4, labels: false });
+    small(s, 'Lowest week: $13,640', { x: L, y: 610, size: 48, color: GREEN, at: '#low' });
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 1, 'Chapter 12: Managing Cash Day to Day', 'Appendix B: a blank 13-week cash forecast to fill in.', { at: 0, extraAt: '#ws' });
-  },
-
-  end(s) {
-    endBook2(s, 1);
+  cta(s) {
+    ctaBook(s, 1);
   },
 };
