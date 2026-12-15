@@ -21,8 +21,8 @@ export default {
     kicker(s, 0, KICK, { at: -1 });
     head(s, 'Every chapter, *the same pattern*', { y: TOP + 80, size: 88, at: -1 });
     PARTS.forEach((p, i) => {
-      const y = 620 + i * 96;
-      const t = s.time('#where') - 1.2 + i * 0.25;
+      const y = 660 + i * 96;
+      const t = 0.5 + i * 0.3;
       rect(s, { x: L, y: y - 30, w: 60, h: 60, color: PC[i], at: t });
       small(s, `${i + 1}`, { x: L + 30, y, size: 36, color: PC[i] === MUSTARD ? INK : CREAM, align: 'center', at: t });
       small(s, p, { x: L + 90, y, size: 48, color: INK, at: t });
@@ -40,33 +40,19 @@ export default {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
     head(s, 'Check Your *Understanding*', { y: TOP + 80, size: 88, at: 0 });
-    card(s, { y: 560, h: 530, color: MUSTARD, label: 'Check Your Understanding', body: 'Refinancing a loan costs $1,200 in fees and lowers the monthly payment by $80, with the same number of months remaining. How many months until the switch breaks even?', source: 'Book 3, topic 4.5', at: '#apply' });
-    rect(s, { x: L, y: 1110, w: W, h: 120, color: SAND, at: '#terms' });
-    rect(s, { x: L, y: 1110, w: 16, h: 120, color: GREY, at: '#terms' });
-    small(s, 'Key Terms, each one defined', { x: L + 48, y: 1170, size: 44, color: INK, at: '#terms' });
+    card(s, { y: 620, h: 530, color: MUSTARD, label: 'Check Your Understanding', body: 'Refinancing a loan costs $1,200 in fees and lowers the monthly payment by $80, with the same number of months remaining. How many months until the switch breaks even?', source: 'Book 3, topic 4.5', at: '#apply' });
   },
 
   case(s) {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
-    head(s, 'A case and an *exercise*', { y: TOP + 80, size: 92, at: 0 });
-    card(s, { y: 580, h: 250, color: RED, label: 'Business in Practice', body: 'Hearth Bakery: Is Refinancing Worth It?', source: null, at: 'case' });
-    card(s, { y: 870, h: 250, color: INK, label: 'Think Like an Analyst', body: 'One hands-on exercise per chapter, often on a business you know', source: null, at: '#analyst' });
+    head(s, 'Case, exercise, *review*', { y: TOP + 80, size: 92, at: 0 });
+    card(s, { y: 560, h: 220, color: RED, label: 'Business in Practice', body: 'Hearth Bakery: Is Refinancing Worth It?', source: null, at: 'case' });
+    card(s, { y: 805, h: 220, color: INK, label: 'Think Like an Analyst', body: 'A hands-on exercise on a business you know', source: null, at: '#analyst' });
+    card(s, { y: 1050, h: 220, color: GREEN, label: 'Chapter Review', body: 'Answers at the back, in Appendix C', source: null, at: '#answers' });
   },
 
-  review(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Chapter *Review*', { y: TOP + 80, size: 100, at: 0 });
-    ['Summary', 'Multiple-choice questions', 'Short-answer questions'].forEach((p, i) => {
-      const y = 650 + i * 100;
-      s.icon('check', { x: L + 30, y, size: 56, color: GREEN, at: 0.3 + i * 0.3 });
-      small(s, p, { x: L + 90, y, size: 48, color: INK, at: 0.3 + i * 0.3 });
-    });
-    statBlock(s, { y: 970, h: 240, color: RED, label: 'Answers at the back', value: 'Appendix C', at: '#answers', valueSize: 100 });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

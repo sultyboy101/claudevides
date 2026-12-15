@@ -251,13 +251,60 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'Margin & Model', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'The Money Set', { x: tx, y: 340, size: 60, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: 0.2 });
+  s.text('All three books as PDF ebooks', { x: tx, y: 428, align: 'left', valign: 'top', size: 40, font: 'display', color: BODY, maxWidth: R - tx, lineHeight: 1.12, at: title, sfx: false });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  const sub = s.time(title) + 1.4;
+  rule(s, { y: 806, color: INK, h: 8, at: sub });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: sub });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Plus a 4th PDF: the Worksheet Pack', { x: L, y: 1230, size: 40, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
 // Series 2, video 19. The Money Set Worksheet Pack, "Start here" page: eight problems,
 // each pointing to a chapter and a worksheet. Rows used: profit but short of cash
 // (Book 1 ch 11, B.3 13-Week Cash Forecast); a sale or discount (Book 2 ch 11,
 // B.3 Discount Break-Even); offered a loan (Book 3 ch 5 and 6, B.2 Borrowing Offer
 // Comparison and B.3 Can the Business Afford the Loan?).
 
-const KICK = 'The Money Set · Start here';
+const KICK = 'The Money Set · Where to start';
 const PROBLEMS = [
   'I make a profit but I’m always short of cash.',
   'I don’t know how much I have to sell.',
@@ -287,16 +334,17 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Three books. Start with *your problem*.', { y: TOP + 80, size: 88, at: -1 });
-    [1, 2, 3].forEach((n, i) => cover(s, n, { x: L + 140 + i * 292, y: 820, w: 250, at: 0.3 + i * 0.25 }));
-    small(s, 'No need to begin on page one', { x: CX, y: 1100, size: 48, color: INK, align: 'center', at: '#quick' });
+    head(s, 'More than *800 pages*', { y: TOP + 80, size: 96, at: -1 });
+    [1, 2, 3].forEach((n, i) => cover(s, n, { x: L + 140 + i * 292, y: 800, w: 250, at: 0.3 + i * 0.25 }));
+    rect(s, { x: L, y: 1060, w: W, h: 130, color: RED, at: '#quick', sfx: 'pop' });
+    small(s, 'Here’s where to start', { x: CX, y: 1125, size: 56, color: CREAM, align: 'center', at: '#quick' });
   },
 
   page(s) {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
-    head(s, '*Start here*', { y: TOP + 80, size: 100, at: 'Start' });
-    small(s, 'From the Worksheet Pack', { y: 510, size: 40, color: GREY, at: 0.2 });
+    head(s, '*Start here*', { y: TOP + 80, size: 100, at: 0.1 });
+    small(s, 'From the Worksheet Pack', { y: 510, size: 40, color: GREY, at: 0.3 });
     PROBLEMS.forEach((p, i) => {
       const y = 620 + i * 80;
       const t = s.time('#problems') + i * 0.18;
@@ -307,18 +355,14 @@ export default {
   },
 
   cash(s) {
-    route(s, 1, 'Profit, but always *short of cash*?', 'Book 1, Chapter 11: Why Profitable Businesses Run Out of Cash', 'Worksheet B.3: 13-Week Cash Forecast', { readAt: '#read', fillAt: '#fill' });
+    route(s, 1, 'Profitable, but *short of cash*?', 'Book 1, Chapter 11: Why Profitable Businesses Run Out of Cash', 'Worksheet B.3: 13-Week Cash Forecast', { readAt: '#read', fillAt: '#fill' });
   },
 
   sale(s) {
     route(s, 2, 'Planning a *sale*?', 'Book 2, Chapter 11: The True Cost of a Discount', 'Worksheet B.3: Discount Break-Even', { readAt: '#discount', fillAt: '#ws' });
   },
 
-  loan(s) {
-    route(s, 3, 'Offered a *loan*?', 'Book 3, Chapter 5: The True Cost of Borrowing, then Chapter 6', 'Worksheet B.2: Borrowing Offer Comparison', { readAt: '#borrow', fillAt: '#compare' });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

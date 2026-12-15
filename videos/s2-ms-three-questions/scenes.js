@@ -251,6 +251,53 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'Margin & Model', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'The Money Set', { x: tx, y: 340, size: 60, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: 0.2 });
+  s.text('All three books as PDF ebooks', { x: tx, y: 428, align: 'left', valign: 'top', size: 40, font: 'display', color: BODY, maxWidth: R - tx, lineHeight: 1.12, at: title, sfx: false });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  const sub = s.time(title) + 1.4;
+  rule(s, { y: 806, color: INK, h: 8, at: sub });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: sub });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Plus a 4th PDF: the Worksheet Pack', { x: L, y: 1230, size: 40, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
 // Series 2, video 22. The Money Set: one question per book. Book 1 ch 7 (break-even),
 // Book 2 ch 2 (true cost), Book 3 ch 10 and 11 (payback, NPV). Set facts: 3 books,
 // 45 chapters, 15 worksheets, 800+ pages.
@@ -290,18 +337,7 @@ export default {
     question(s, 3, 'Will this purchase *pay for itself*?', 'Payback and net present value, in plain arithmetic', 'Chapters 10 and 11\nWorksheet B.4', '#b3');
   },
 
-  set(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'The Money Set', { y: TOP + 80, size: 100, at: 0 });
-    statBlock(s, { y: 500, w: 420, h: 230, color: GREEN, label: 'Books', value: '3', at: 0.1, valueSize: 120 });
-    statBlock(s, { x: R - 420, y: 500, w: 420, h: 230, color: MUSTARD, textColor: INK, label: 'Chapters', value: '45', at: 0.5, valueSize: 120 });
-    statBlock(s, { y: 760, w: 420, h: 230, color: RED, label: 'Worksheets', value: '15', at: '#ws', valueSize: 120 });
-    statBlock(s, { x: R - 420, y: 760, w: 420, h: 230, color: INK, label: 'Pages', value: '800+', at: '#pages', valueSize: 120 });
-    small(s, 'All 15 worksheets come together in the Worksheet Pack', { y: 1080, size: 40, color: INK, at: s.time('#pages') + 0.6 });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

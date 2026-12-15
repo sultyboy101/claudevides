@@ -1,71 +1,63 @@
-# Morning report: Series 2 videos, December 15
+# Remake report: 24 videos, December 15
 
-All 24 planned videos are finished: six for each book and six for The Money Set. Each one is 9:16 (1080 x 1920), runs between 36.5 and 44.4 seconds, and passed `explainroo verify`. Every box in `PLAN.md` is ticked. The work is on branch `claude/dreamy-davinci-bhw6aw`, pushed after every two or three videos. Nothing was posted or uploaded, and no pull request was opened.
+All 24 videos are remade and in one folder, `final-videos/`, numbered 01 to 24. Each one is 9:16 (1080 x 1920), runs between 36.7 and 44.1 seconds, and passed `explainroo verify` at -14 LUFS with 100% of the narration understood. The work is on a new branch, `claude/videos-remake-hooks-cta`. Nothing was posted or uploaded, and no pull request was opened.
 
-## Two things to decide
+## What changed
 
-1. The first batch still promises a "14-day money-back guarantee". Since Dec 13 the store refunds within 14 days only if the ebook has not been downloaded, so that line overstates the policy. The Series 2 end cards say "Read a free chapter first" instead. The old wording appears in the first batch's end cards and static ads (for example `videos/07-money-set-15s`) and in `output/REPORT.md`. In `output/marketing/` it is in `SALES-PAGE.md`, `EMAILS.md`, `FREE-CHAPTER-EMAILS.md`, `POSTING-KIT.md`, `LAUNCH-CHECKLIST.md`, `CRO-REVIEW.md` and two of the articles. I left all of them as they were. Decide whether to update them, re-render the old videos or retire them.
-2. Listen to video 17 (`b3-lease-or-buy-9x16.mp4`) around the 9-second mark. The speech check heard "lease" as "least" there. It still counted the narration as fully understood, but I could not listen to the audio myself.
+- Every video now starts with its topic or a hook, whichever was stronger for that video. The topic is on screen from the first frame and the first spoken line says it. Questions and surprising numbers became hooks (01, 02, 13); explainers open on the topic (03, 08, 22).
+- The voice now names the book and says what it is, its price and where to get it. For a book video it sounds like this: "It's chapter 7 of Business Finance and Cash Flow Made Clear, a $40 PDF ebook on reading your numbers and managing cash. Read a free chapter at margin and model dot com." For The Money Set: "The Money Set is all three books as PDF ebooks, on cash, pricing and funding, for $90." The card on screen shows the same things while they are said: cover, title, price, subject and web address. The silent end card is gone.
+- The 24 MP4 files sit together in `final-videos/`, named by number, product and topic, so they sort in order. Everything else goes in `final-videos/details/`.
+- To avoid the first round's mistakes, I wrote each opening line and spoken call to action first and fitted the rest around them. Then I looked at the first and last frame of every finished MP4 to confirm the topic shows at once and the book is named at the end.
 
 ## The videos
 
-| # | File in `output/s2/` | Product | Topic | Length | Words | Verify |
-|---|---|---|---|---|---|---|
-| 01 | `b1-break-even-9x16.mp4` | Book 1 | Break-even: how many meals before a profit | 40.6 s | 79 | passed |
-| 02 | `b1-early-pay-discount-9x16.mp4` | Book 1 | What a 2% early-payment discount really costs | 37.7 s | 79 | passed |
-| 03 | `b1-cash-forecast-9x16.mp4` | Book 1 | The week a profitable bakery runs low on cash | 42.7 s | 80 | passed |
-| 04 | `b1-drop-wholesale-9x16.mp4` | Book 1 | The $73 channel a bakery should keep | 44.4 s | 71 | passed |
-| 05 | `b1-cash-cycle-9x16.mp4` | Book 1 | 80 days of your own cash, tied up | 38.4 s | 79 | passed |
-| 06 | `b1-reader-rachel-9x16.mp4` | Book 1 | Reader story: Rachel D., event planner | 37.9 s | 83 | passed |
-| 07 | `b2-full-cost-9x16.mp4` | Book 2 | The full cost of one loaf | 41.1 s | 86 | passed |
-| 08 | `b2-landed-cost-9x16.mp4` | Book 2 | What a scarf really costs | 39.1 s | 85 | passed |
-| 09 | `b2-value-pricing-9x16.mp4` | Book 2 | Price from value, not markup | 43.6 s | 74 | passed |
-| 10 | `b2-price-rise-9x16.mp4` | Book 2 | Will a price rise pay? | 42.6 s | 69 | passed |
-| 11 | `b2-reader-carlos-9x16.mp4` | Book 2 | Reader story: Carlos E., hardware store owner | 41.7 s | 86 | passed |
-| 12 | `b2-price-waterfall-9x16.mp4` | Book 2 | Where the list price goes | 42.5 s | 79 | passed |
-| 13 | `b3-now-or-later-9x16.mp4` | Book 3 | Money now or more later? | 43.8 s | 78 | passed |
-| 14 | `b3-reader-tobias-9x16.mp4` | Book 3 | Reader story: Tobias W., operations manager | 42.1 s | 76 | passed |
-| 15 | `b3-extra-payment-9x16.mp4` | Book 3 | What one extra loan payment saves | 43.2 s | 68 | passed |
-| 16 | `b3-refinance-9x16.mp4` | Book 3 | Is a lower rate worth switching for? | 43.3 s | 82 | passed |
-| 17 | `b3-lease-or-buy-9x16.mp4` | Book 3 | Lease the oven or buy it? | 42.7 s | 66 | passed |
-| 18 | `b3-loan-or-share-9x16.mp4` | Book 3 | Borrow it, or sell a share? | 41.5 s | 79 | passed |
-| 19 | `ms-start-here-9x16.mp4` | The Money Set | Start with your own problem | 37.8 s | 83 | passed |
-| 20 | `ms-the-businesses-9x16.mp4` | The Money Set | The businesses inside the books | 36.5 s | 83 | passed |
-| 21 | `ms-free-chapter-9x16.mp4` | The Money Set | Read a chapter before you buy | 39.2 s | 79 | passed |
-| 22 | `ms-three-questions-9x16.mp4` | The Money Set | Three questions, three books | 38.3 s | 86 | passed |
-| 23 | `ms-inside-a-chapter-9x16.mp4` | The Money Set | How every chapter works | 38.6 s | 94 | passed |
-| 24 | `ms-who-its-for-9x16.mp4` | The Money Set | Who The Money Set is for | 40.6 s | 90 | passed |
+| # | File in `final-videos/` | Opening line | Length | Words |
+|---|---|---|---|---|
+| 01 | `01-book1-break-even.mp4` | How many sales does your business need before it makes a single dollar? That number is your break-even point. | 43.7 s | 79 |
+| 02 | `02-book1-early-pay-discount.mp4` | Thinking of giving customers 2% off to pay early? That discount can cost you about 37% a year. | 40.9 s | 86 |
+| 03 | `03-book1-cash-forecast.mp4` | A profitable business can still run short of cash. A 13-week cash forecast shows you when. | 42.5 s | 81 |
+| 04 | `04-book1-drop-wholesale.mp4` | Before you drop a product line that barely makes money, check which costs really go away. | 42.3 s | 80 |
+| 05 | `05-book1-cash-cycle.mp4` | How long is your cash tied up before it comes back? That's your cash conversion cycle. For Northgate Supply, it's 80 days. | 40.8 s | 79 |
+| 06 | `06-book1-reader-rachel.mp4` | Making a profit every month, but still struggling to pay the bills? That was Rachel's event business. | 39.0 s | 87 |
+| 07 | `07-book2-full-cost.mp4` | Your price can look healthy and still barely make a profit. Here's how to find a product's full cost. | 42.9 s | 89 |
+| 08 | `08-book2-landed-cost.mp4` | If you import stock, the price on the invoice isn't what it costs you. You need the landed cost. | 40.9 s | 87 |
+| 09 | `09-book2-value-pricing.mp4` | Pricing from your costs can leave money on the table. Here's how to price from value. | 43.3 s | 85 |
+| 10 | `10-book2-price-rise.mp4` | Thinking of raising your prices? Here's a quick check on whether it will pay. | 41.6 s | 83 |
+| 11 | `11-book2-reader-carlos.mp4` | Are your sales making you money? Carlos used to run them with no idea what they cost. | 41.1 s | 86 |
+| 12 | `12-book2-price-waterfall.mp4` | The price on your list isn't what you keep. Here's where the money goes. | 43.4 s | 84 |
+| 13 | `13-book3-now-or-later.mp4` | Would you take $10,000 today, or $11,500 in three years? Here's how to decide. | 43.5 s | 83 |
+| 14 | `14-book3-reader-tobias.mp4` | Need a big purchase approved? Tobias makes that case at work, and the last request was approved in one meeting. | 43.3 s | 85 |
+| 15 | `15-book3-extra-payment.mp4` | Got spare cash and a business loan? Here's what one extra payment can save. | 44.1 s | 83 |
+| 16 | `16-book3-refinance.mp4` | A lower rate on your business loan sounds good. Here's how to tell if switching is worth it. | 42.6 s | 82 |
+| 17 | `17-book3-lease-or-buy.mp4` | Should you lease equipment or buy it? Here's how to compare them fairly. | 43.5 s | 74 |
+| 18 | `18-book3-loan-or-share.mp4` | Borrow the money, or give up a share of your business? Here's what each one costs. | 41.6 s | 77 |
+| 19 | `19-money-set-start-here.mp4` | The Money Set runs to more than 800 pages. Here's where to start. | 43.0 s | 93 |
+| 20 | `20-money-set-the-businesses.mp4` | The Money Set teaches with small, made-up businesses, and the same ones come back from book to book. | 41.7 s | 91 |
+| 21 | `21-money-set-free-chapter.mp4` | Not sure The Money Set is for you? Read a whole chapter first, free. | 37.4 s | 77 |
+| 22 | `22-money-set-three-questions.mp4` | Three money questions keep coming up in a small business. The Money Set gives each one a book. | 36.7 s | 80 |
+| 23 | `23-money-set-inside-a-chapter.mp4` | Every chapter of The Money Set follows the same pattern. Here's what you get. | 37.3 s | 80 |
+| 24 | `24-money-set-who-its-for.mp4` | Who is The Money Set for? People who work in or around a business and want to understand its numbers. | 36.9 s | 82 |
 
-Book 1 is *Business Finance & Cash Flow Made Clear*, Book 2 is *Pricing & Profit Made Clear* and Book 3 is *Business Funding & Returns Made Clear*. `PLAN.md` gives the figures and the chapter behind each video.
+Book 1 is *Business Finance & Cash Flow Made Clear*, Book 2 is *Pricing & Profit Made Clear* and Book 3 is *Business Funding & Returns Made Clear*, $40 each. The Money Set is all three for $90.
 
-In every verify run the loudness was -14 LUFS with a true peak between -1.2 and -1.5 dBTP, the speech check understood 100% of the narration, the music sat about 17 to 20 dB under the voice, and `check` reported no errors.
+## Worth a listen
 
-## Why the first batch felt rushed, and what changed
+The speech check matched a few names loosely but still counted every script as fully understood: "Rosa's" heard as "Rose's" in 03, 07 and 20, "Rosa" as "Roa" in 16, "Dev's" as "Dev" in 09, "made-up" as "made" in 20 and "hands-on" as "hands" in 23. The "lease" heard as "least" in the old video 17 is gone, because that line was rewritten.
 
-The first batch sped the voice up to pace 1.15 on the 20-second videos and 1.25 to 1.3 on the 15-second cuts. It held each scene for only 0.3 to 0.5 seconds, packed three to five figures into 15 to 20 seconds, and fixed the length before the words were written, so the script was squeezed to fit.
+## Still open from the first report
 
-This batch keeps the voice at pace 1.0, holds 0.8 to 0.9 seconds after each scene, uses no more than two figures in a sentence and says every number in full. I wrote each script first and let the timing follow. The first scene of each video still starts at once, so the hook isn't delayed. None of the first batch's topics are repeated (markup vs margin, profit vs cash, the "just 5%" loan, the 6.9% add-on rate, Simone's and Ingrid's stories, and the "three problems, one set" video).
+The first batch of videos (in `output/`, not this series) and several files in `output/marketing/` still promise a "14-day money-back guarantee". The store's rule since Dec 13 is a refund within 14 days only if the ebook has not been downloaded. None of the 24 remade videos mention a guarantee. Decide whether to update or retire the old material.
 
-## Issues and notes
+## Notes
 
-Five number-heavy videos are under the 75-word target: 04 (71 words), 09 (74), 10 (69), 15 (68) and 17 (66). A figure like $1,538.77 takes a long time to say, so at pace 1.0 these already run 42 to 44 seconds. I treated the 45-second cap as the hard limit and kept them short rather than speed up the voice.
-
-Some videos needed a second pass. Three ran long and I trimmed lines: video 09 went from 45.0 to 43.6 seconds, 10 from 44.5 to 42.6, and 17 from 45.7 to 42.7. Two ran short and got another sentence or scene: 23 went from 32.4 to 38.6 seconds and 24 from 32.8 to 40.6. I reworded a few lines because the speech check misheard short words ("brings in", "a loan", "Should she"), and I spelled out the web address so the voice says "margin and model dot com". Most videos also needed layout fixes after I looked at their frame sheets, mainly headlines that wrapped into the content below and labels that ran off the frame.
-
-Video 06 was voiced and rendered again so the narration refers to Rachel by name only. The Carlos and Tobias videos also use names only. All three reader quotes are word for word and show "Received a free copy before launch" on screen.
-
-The speech check matched some names loosely: "Hearth" as "Harth", "Tobias's" as "To biases", "break-even" as "Brake Even" and "Rosa's" as "Rose's". It still counted every script as fully understood. These matter less than the "lease" case above, but they're worth a listen.
-
-I accepted two kinds of `check` warning on purpose. Hints that the picture stays still for more than two seconds come from the longer holds, which are what slow the pacing down. The low-contrast warnings are about text on solid colour panels, and on the frame sheets that text reads clearly.
-
-Where the book labels a figure as an assumption, the video labels it too: the 6% refinance rate, the $8,000 value of the oven after five years, the 6% loan and 10% share in Dev's example, and the 4% savings rate.
-
-On the repository side, the 18 chat transcripts are in `chats/` as Markdown, but the large `chats.zip` attachment (238 MB) was not committed. `CLAUDE.md` mentions a `CONTEXT.md` file. I didn't write it because it wasn't part of this task. The branch builds on `claude/epic-gauss-gluxmk`, so the first batch is in this branch too. The spare topics at the end of `PLAN.md` were not used.
+- The Money Set videos 21 to 24 run 36.7 to 37.4 seconds, shorter than the book videos, because their lines have no long figures. All 24 are inside the 30 to 45 second range.
+- Video 17 has 74 words, one under the 75-word target, because its dollar figures take a long time to say and the 45-second cap comes first.
+- I accepted two kinds of `check` warning on purpose: low-contrast warnings for light text on solid colour panels, which read clearly on the frames, and hints that the call-to-action card holds still for about two seconds at the end.
 
 ## Where everything is
 
-- `output/s2/`: the 24 MP4 files, a cover image for each (`.cover.jpg`) and a narration script for each (`.txt`), ready to paste as a caption.
-- `output/s2/contact-sheets/`: one frame sheet per video.
-- `output/s2/manifest.json`: length, word count, loudness and verify result for every video.
-- `videos/s2-*/`: the explainroo project for each video. To rebuild one, run `tools/s2make.sh <slug> all`, for example `tools/s2make.sh s2-b3-lease-or-buy all`. Generated folders (`assets/`, `build/`, `out/`) are ignored by git and come back on rebuild.
-- `videos/_brand/helpers.js`: the shared look, including the new end cards and reader-quote layout.
+- `final-videos/`: the 24 MP4 files.
+- `final-videos/details/`: for each video, a cover image (`.cover.jpg`), a frame sheet (`.frames.jpg`) and the narration as a ready-to-paste caption (`.caption.txt`). `manifest.json` has length, word count, loudness and verify result for every video.
+- `videos/s2-*/`: the explainroo project for each video. To rebuild one and copy it into `final-videos/`, run `tools/remake.sh <slug> all`, for example `tools/remake.sh s2-b1-break-even all`.
+- `PLAN.md`: the remake rules and the 24-item checklist, all ticked.
+- The old Series 2 files in `output/s2/` are removed on this branch, so only the new versions remain. They are still on `claude/dreamy-davinci-bhw6aw` if you need them.

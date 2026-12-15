@@ -4,7 +4,7 @@
 // B.3 Discount Break-Even); offered a loan (Book 3 ch 5 and 6, B.2 Borrowing Offer
 // Comparison and B.3 Can the Business Afford the Loan?).
 
-const KICK = 'The Money Set · Start here';
+const KICK = 'The Money Set · Where to start';
 const PROBLEMS = [
   'I make a profit but I’m always short of cash.',
   'I don’t know how much I have to sell.',
@@ -34,16 +34,17 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Three books. Start with *your problem*.', { y: TOP + 80, size: 88, at: -1 });
-    [1, 2, 3].forEach((n, i) => cover(s, n, { x: L + 140 + i * 292, y: 820, w: 250, at: 0.3 + i * 0.25 }));
-    small(s, 'No need to begin on page one', { x: CX, y: 1100, size: 48, color: INK, align: 'center', at: '#quick' });
+    head(s, 'More than *800 pages*', { y: TOP + 80, size: 96, at: -1 });
+    [1, 2, 3].forEach((n, i) => cover(s, n, { x: L + 140 + i * 292, y: 800, w: 250, at: 0.3 + i * 0.25 }));
+    rect(s, { x: L, y: 1060, w: W, h: 130, color: RED, at: '#quick', sfx: 'pop' });
+    small(s, 'Here’s where to start', { x: CX, y: 1125, size: 56, color: CREAM, align: 'center', at: '#quick' });
   },
 
   page(s) {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
-    head(s, '*Start here*', { y: TOP + 80, size: 100, at: 'Start' });
-    small(s, 'From the Worksheet Pack', { y: 510, size: 40, color: GREY, at: 0.2 });
+    head(s, '*Start here*', { y: TOP + 80, size: 100, at: 0.1 });
+    small(s, 'From the Worksheet Pack', { y: 510, size: 40, color: GREY, at: 0.3 });
     PROBLEMS.forEach((p, i) => {
       const y = 620 + i * 80;
       const t = s.time('#problems') + i * 0.18;
@@ -54,18 +55,14 @@ export default {
   },
 
   cash(s) {
-    route(s, 1, 'Profit, but always *short of cash*?', 'Book 1, Chapter 11: Why Profitable Businesses Run Out of Cash', 'Worksheet B.3: 13-Week Cash Forecast', { readAt: '#read', fillAt: '#fill' });
+    route(s, 1, 'Profitable, but *short of cash*?', 'Book 1, Chapter 11: Why Profitable Businesses Run Out of Cash', 'Worksheet B.3: 13-Week Cash Forecast', { readAt: '#read', fillAt: '#fill' });
   },
 
   sale(s) {
     route(s, 2, 'Planning a *sale*?', 'Book 2, Chapter 11: The True Cost of a Discount', 'Worksheet B.3: Discount Break-Even', { readAt: '#discount', fillAt: '#ws' });
   },
 
-  loan(s) {
-    route(s, 3, 'Offered a *loan*?', 'Book 3, Chapter 5: The True Cost of Borrowing, then Chapter 6', 'Worksheet B.2: Borrowing Offer Comparison', { readAt: '#borrow', fillAt: '#compare' });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

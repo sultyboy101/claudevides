@@ -279,16 +279,18 @@ function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}
 // CTA card for The Money Set. Same markers as ctaBook.
 function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
   s.camera([]);
-  kicker(s, 0, 'The Money Set', { at: 0 });
+  kicker(s, 0, 'Margin & Model', { at: 0 });
   s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
   const tx = L + 430;
-  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  serif(s, 'The Money Set', { x: tx, y: 340, size: 60, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: 0.2 });
+  s.text('All three books as PDF ebooks', { x: tx, y: 428, align: 'left', valign: 'top', size: 40, font: 'display', color: BODY, maxWidth: R - tx, lineHeight: 1.12, at: title, sfx: false });
   s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
   small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
-  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
-  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  const sub = s.time(title) + 1.4;
+  rule(s, { y: 806, color: INK, h: 8, at: sub });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: sub });
   serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
   small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
-  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+  small(s, 'Plus a 4th PDF: the Worksheet Pack', { x: L, y: 1230, size: 40, color: GREY, at: s.time(url) + 1.0 });
 }
 // ---- end of remake helpers ----

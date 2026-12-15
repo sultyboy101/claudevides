@@ -104,9 +104,9 @@ Branch `claude/videos-remake-hooks-cta`. Same 24 topics, same look and pacing (v
 - [x] 16 `s2-b3-refinance` → `final-videos/16-book3-refinance.mp4`
 - [x] 17 `s2-b3-lease-or-buy` → `final-videos/17-book3-lease-or-buy.mp4`
 - [x] 18 `s2-b3-loan-or-share` → `final-videos/18-book3-loan-or-share.mp4`
-- [ ] 19 `s2-ms-start-here` → `final-videos/19-money-set-start-here.mp4`
-- [ ] 20 `s2-ms-the-businesses` → `final-videos/20-money-set-the-businesses.mp4`
-- [ ] 21 `s2-ms-free-chapter` → `final-videos/21-money-set-free-chapter.mp4`
-- [ ] 22 `s2-ms-three-questions` → `final-videos/22-money-set-three-questions.mp4`
-- [ ] 23 `s2-ms-inside-a-chapter` → `final-videos/23-money-set-inside-a-chapter.mp4`
-- [ ] 24 `s2-ms-who-its-for` → `final-videos/24-money-set-who-its-for.mp4`
+- [x] 19 `s2-ms-start-here` → `final-videos/19-money-set-start-here.mp4`
+- [x] 20 `s2-ms-the-businesses` → `final-videos/20-money-set-the-businesses.mp4`
+- [x] 21 `s2-ms-free-chapter` → `final-videos/21-money-set-free-chapter.mp4`
+- [x] 22 `s2-ms-three-questions` → `final-videos/22-money-set-three-questions.mp4`
+- [x] 23 `s2-ms-inside-a-chapter` → `final-videos/23-money-set-inside-a-chapter.mp4`
+- [x] 24 `s2-ms-who-its-for` → `final-videos/24-money-set-who-its-for.mp4`

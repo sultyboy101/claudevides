@@ -251,6 +251,53 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'Margin & Model', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'The Money Set', { x: tx, y: 340, size: 60, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: 0.2 });
+  s.text('All three books as PDF ebooks', { x: tx, y: 428, align: 'left', valign: 'top', size: 40, font: 'display', color: BODY, maxWidth: R - tx, lineHeight: 1.12, at: title, sfx: false });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  const sub = s.time(title) + 1.4;
+  rule(s, { y: 806, color: INK, h: 8, at: sub });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: sub });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Plus a 4th PDF: the Worksheet Pack', { x: L, y: 1230, size: 40, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
 // Series 2, video 23. "How Each Chapter Works" (Book 1 preface; Books 2 and 3 use the
 // same boxes): Key Question, Check Your Understanding, Key Terms, Business in Practice,
 // Think Like an Analyst, Chapter Review with answers in Appendix C. Examples quoted from
@@ -274,8 +321,8 @@ export default {
     kicker(s, 0, KICK, { at: -1 });
     head(s, 'Every chapter, *the same pattern*', { y: TOP + 80, size: 88, at: -1 });
     PARTS.forEach((p, i) => {
-      const y = 620 + i * 96;
-      const t = s.time('#where') - 1.2 + i * 0.25;
+      const y = 660 + i * 96;
+      const t = 0.5 + i * 0.3;
       rect(s, { x: L, y: y - 30, w: 60, h: 60, color: PC[i], at: t });
       small(s, `${i + 1}`, { x: L + 30, y, size: 36, color: PC[i] === MUSTARD ? INK : CREAM, align: 'center', at: t });
       small(s, p, { x: L + 90, y, size: 48, color: INK, at: t });
@@ -293,33 +340,19 @@ export default {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
     head(s, 'Check Your *Understanding*', { y: TOP + 80, size: 88, at: 0 });
-    card(s, { y: 560, h: 530, color: MUSTARD, label: 'Check Your Understanding', body: 'Refinancing a loan costs $1,200 in fees and lowers the monthly payment by $80, with the same number of months remaining. How many months until the switch breaks even?', source: 'Book 3, topic 4.5', at: '#apply' });
-    rect(s, { x: L, y: 1110, w: W, h: 120, color: SAND, at: '#terms' });
-    rect(s, { x: L, y: 1110, w: 16, h: 120, color: GREY, at: '#terms' });
-    small(s, 'Key Terms, each one defined', { x: L + 48, y: 1170, size: 44, color: INK, at: '#terms' });
+    card(s, { y: 620, h: 530, color: MUSTARD, label: 'Check Your Understanding', body: 'Refinancing a loan costs $1,200 in fees and lowers the monthly payment by $80, with the same number of months remaining. How many months until the switch breaks even?', source: 'Book 3, topic 4.5', at: '#apply' });
   },
 
   case(s) {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
-    head(s, 'A case and an *exercise*', { y: TOP + 80, size: 92, at: 0 });
-    card(s, { y: 580, h: 250, color: RED, label: 'Business in Practice', body: 'Hearth Bakery: Is Refinancing Worth It?', source: null, at: 'case' });
-    card(s, { y: 870, h: 250, color: INK, label: 'Think Like an Analyst', body: 'One hands-on exercise per chapter, often on a business you know', source: null, at: '#analyst' });
+    head(s, 'Case, exercise, *review*', { y: TOP + 80, size: 92, at: 0 });
+    card(s, { y: 560, h: 220, color: RED, label: 'Business in Practice', body: 'Hearth Bakery: Is Refinancing Worth It?', source: null, at: 'case' });
+    card(s, { y: 805, h: 220, color: INK, label: 'Think Like an Analyst', body: 'A hands-on exercise on a business you know', source: null, at: '#analyst' });
+    card(s, { y: 1050, h: 220, color: GREEN, label: 'Chapter Review', body: 'Answers at the back, in Appendix C', source: null, at: '#answers' });
   },
 
-  review(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Chapter *Review*', { y: TOP + 80, size: 100, at: 0 });
-    ['Summary', 'Multiple-choice questions', 'Short-answer questions'].forEach((p, i) => {
-      const y = 650 + i * 100;
-      s.icon('check', { x: L + 30, y, size: 56, color: GREEN, at: 0.3 + i * 0.3 });
-      small(s, p, { x: L + 90, y, size: 48, color: INK, at: 0.3 + i * 0.3 });
-    });
-    statBlock(s, { y: 970, h: 240, color: RED, label: 'Answers at the back', value: 'Appendix C', at: '#answers', valueSize: 100 });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

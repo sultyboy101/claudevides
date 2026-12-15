@@ -66,7 +66,7 @@ export default {
   bakery(s) {
     thread(s, 'Rosa’s *Hearth Bakery*', 'croissant', [
       [1, 'Plans its cash week by week', 0.2],
-      [2, 'Prices its sourdough', 'Book'],
+      [2, 'Prices its sourdough', 'Book#1'],
       [3, 'Weighs buying a third oven', '#oven'],
     ]);
   },
@@ -78,18 +78,7 @@ export default {
     tiles(s, { hi: [2, 3, 4, 5], hiAt: 'clothing' });
   },
 
-  why(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Built to be read *in order*', { y: TOP + 80, size: 92, at: 0 });
-    [1, 2, 3].forEach((n, i) => {
-      cover(s, n, { x: L + 130 + i * 302, y: 820, w: 230, at: s.time('#joined') + i * 0.4 });
-      if (i < 2) s.icon('arrow-right', { x: L + 281 + i * 302, y: 820, size: 60, color: INK, at: s.time('#joined') + i * 0.4 + 0.2 });
-    });
-    serif(s, 'Book 1, then Book 2, then Book 3, each building on the one before.', { x: L, y: 1050, size: 48, weight: 600, color: INK, valign: 'top', at: s.time('#joined') + 1.2 });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

@@ -1,18 +1,16 @@
-# How every chapter works
+# What's inside every chapter of The Money Set
 
-## hook {lead=0 hold=0.8}
-Every chapter in The Money Set follows the same pattern, [#where] so you always know where you are and what comes next.
+## hook {lead=0 hold=0.7}
+Every chapter of The Money Set follows the same pattern. [#where] Here's what you get.
 
-## key {hold=0.8}
-Each topic opens with a *key question*, [#answer] the one thing that topic answers. Try to answer it yourself at the end.
+## key {hold=0.7}
+Each topic opens with a *key question*, [#answer] the one thing it sets out to answer.
 
-## check {hold=0.8}
-It closes with two or three questions [#apply] that ask you to run the numbers yourself, [#terms] plus the key terms it introduced.
+## check {hold=0.7}
+It closes with questions [#apply] where you run the numbers yourself.
 
 ## case {hold=0.8}
-Each chapter has a business case, [#analyst] and a hands-on exercise you can try on a business you know.
+Each chapter also has a business case, [#analyst] a hands-on exercise, [#answers] and a review, with answers at the back.
 
-## review {hold=0.9}
-Then a chapter review, [#answers] with the answers at the back of the book.
-
-## end {min=2.6}
+## cta {hold=1.8}
+The Money Set is [#title] all three books as PDF ebooks, on cash, pricing and funding, [#price] for $90. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

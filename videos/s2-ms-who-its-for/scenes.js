@@ -251,6 +251,53 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'Margin & Model', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'The Money Set', { x: tx, y: 340, size: 60, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: 0.2 });
+  s.text('All three books as PDF ebooks', { x: tx, y: 428, align: 'left', valign: 'top', size: 40, font: 'display', color: BODY, maxWidth: R - tx, lineHeight: 1.12, at: title, sfx: false });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  const sub = s.time(title) + 1.4;
+  rule(s, { y: 806, color: INK, h: 8, at: sub });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: sub });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Plus a 4th PDF: the Worksheet Pack', { x: L, y: 1230, size: 40, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
 // Series 2, video 24. Who it's for, from the prefaces: Book 1 ("You might run a small
 // business, manage a team with a budget, work in sales or operations, sit on the board
 // of a nonprofit, or be studying business for the first time. You need basic arithmetic.
@@ -272,9 +319,8 @@ export default {
     s.camera([]);
     kicker(s, 0, KICK, { at: -1 });
     head(s, 'Who it’s *for*', { y: TOP + 80, size: 100, at: -1 });
-    s.icon('briefcase', { x: CX, y: 640, size: 200, color: INK, at: 0.3 });
-    serif(s, 'People who work in or around a business and want to understand its numbers, without training as accountants.', { x: L, y: 820, size: 54, weight: 600, color: INK, valign: 'top', at: '#numbers' });
-    small(s, 'From the preface to Book 1', { y: 1200, size: 40, color: GREY, at: s.time('#numbers') + 0.6 });
+    s.icon('briefcase', { x: CX, y: 660, size: 200, color: INK, at: 0.3 });
+    serif(s, 'People who work in or around a business and want to understand its numbers', { x: L, y: 840, size: 58, weight: 600, color: INK, valign: 'top', at: '#numbers' });
   },
 
   who(s) {
@@ -285,28 +331,6 @@ export default {
     tile(s, 1, 'users', 'Manage a team with a budget', '#team');
     tile(s, 2, 'handshake', 'Work in sales or operations', '#sales');
     tile(s, 3, 'landmark', 'Sit on a nonprofit board', '#board');
-  },
-
-  students(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Or you’re *just starting*', { y: TOP + 80, size: 96, at: 0 });
-    tile(s, 0, 'rocket', 'Starting a business', 'starting', INK, CREAM);
-    tile(s, 1, 'graduation-cap', 'Studying business for the first time', '#study', INK, CREAM);
-    serif(s, 'Book 1 starts from the three financial statements and builds from there.', { x: L, y: 930, size: 48, color: BODY, valign: 'top', at: s.time('#study') + 0.8 });
-  },
-
-  examples(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'Made-up businesses,\n*round numbers*', { y: TOP + 80, size: 70, at: 0 });
-    [['coffee', 'Sam’s coffee cart'], ['croissant', 'Hearth Bakery'], ['shirt', 'Cobalt & Thread']].forEach(([ic, lab], i) => {
-      const y = 660 + i * 120;
-      s.icon(ic, { x: L + 45, y, size: 76, color: INK, at: 0.3 + i * 0.3 });
-      small(s, lab, { x: L + 120, y, size: 50, color: INK, at: 0.3 + i * 0.3 });
-    });
-    calcRow(s, 'A sourdough loaf at Hearth', '$8.00', { y: 1060, at: '#easy', size: 56 });
-    small(s, 'Every calculation checked, and easy to redo with a calculator', { y: 1150, size: 40, color: GREY, at: s.time('#easy') + 0.5 });
   },
 
   need(s) {
@@ -323,7 +347,7 @@ export default {
     small(s, 'Not needed', { x: L + 110, y: 990, size: 44, color: RED, at: '#noacct' });
   },
 
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };

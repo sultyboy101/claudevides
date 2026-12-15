@@ -37,18 +37,7 @@ export default {
     question(s, 3, 'Will this purchase *pay for itself*?', 'Payback and net present value, in plain arithmetic', 'Chapters 10 and 11\nWorksheet B.4', '#b3');
   },
 
-  set(s) {
-    s.camera([]);
-    kicker(s, 0, KICK, { at: -1 });
-    head(s, 'The Money Set', { y: TOP + 80, size: 100, at: 0 });
-    statBlock(s, { y: 500, w: 420, h: 230, color: GREEN, label: 'Books', value: '3', at: 0.1, valueSize: 120 });
-    statBlock(s, { x: R - 420, y: 500, w: 420, h: 230, color: MUSTARD, textColor: INK, label: 'Chapters', value: '45', at: 0.5, valueSize: 120 });
-    statBlock(s, { y: 760, w: 420, h: 230, color: RED, label: 'Worksheets', value: '15', at: '#ws', valueSize: 120 });
-    statBlock(s, { x: R - 420, y: 760, w: 420, h: 230, color: INK, label: 'Pages', value: '800+', at: '#pages', valueSize: 120 });
-    small(s, 'All 15 worksheets come together in the Worksheet Pack', { y: 1080, size: 40, color: INK, at: s.time('#pages') + 0.6 });
-  },
-
-  end(s) {
-    endSet2(s);
+  cta(s) {
+    ctaSet(s);
   },
 };
