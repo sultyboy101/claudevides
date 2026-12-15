@@ -30,9 +30,9 @@ From `output/REPORT.md` and the old `video.json` and `script.md` files:
 - [x] 01 `s2-b1-break-even`: Jordan's food truck: $14 a meal, $8.28 contribution, $6,500 fixed costs, so 786 meals a month before any profit. (ch 7)
 - [x] 02 `s2-b1-early-pay-discount`: Offering customers 2% off to pay in 10 days instead of 30 costs about 37.2% a year. (ch 12)
 - [x] 03 `s2-b1-cash-forecast`: Hearth's 13-week forecast: an $18,000 refit drops cash to $8,480 in week 6, below Rosa's $10,000 minimum. Splitting the payment keeps the low at $13,640. (ch 12)
-- [ ] 04 `s2-b1-drop-wholesale`: Wholesale looked like a $73 profit after overhead. Dropping it would cut operating income from $10,000 to $1,779. (ch 5)
-- [ ] 05 `s2-b1-cash-cycle`: Northgate's cash conversion cycle: stock 87.4 days plus customers 37.7 minus suppliers 44.9 = 80.2 days of its own cash tied up. (ch 12)
-- [ ] 06 `s2-b1-reader-rachel`: Rachel D., event planner: profit every month, still struggled to pay bills. Now invoices the day an event ends. (reader quote)
+- [x] 04 `s2-b1-drop-wholesale`: Wholesale looked like a $73 profit after overhead. Dropping it would cut operating income from $10,000 to $1,779. (ch 5)
+- [x] 05 `s2-b1-cash-cycle`: Northgate's cash conversion cycle: stock 87.4 days plus customers 37.7 minus suppliers 44.9 = 80.2 days of its own cash tied up. (ch 12)
+- [x] 06 `s2-b1-reader-rachel`: Rachel D., event planner: profit every month, still struggled to pay bills. Now invoices the day an event ends. (reader quote)
 
 ## Book 2: Pricing & Profit Made Clear
 
