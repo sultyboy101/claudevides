@@ -100,7 +100,7 @@ function endBook(s, n) {
 function endSet(s) {
   s.camera([]);
   s.image('assets/logo.png', { x: CX, y: 330, w: 560, frame: 'none', radius: 0, shadow: false, at: -1 });
-  s.image('assets/money-set-mockup.jpg', { x: CX, y: 700, w: 640, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  s.image('assets/money-set-mockup.jpg', { x: CX, y: 725, w: 600, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
   serif(s, 'The Money Set: three PDF ebooks on the money side of a business', { x: CX, y: 1065, size: 42, align: 'center', weight: 600, at: 0.35 });
   head(s, '$90 for all three (save $30)', { y: 1150, size: 56, align: 'center', x: CX, at: 0.55 });
   serif(s, '14-day money-back guarantee\nInstant PDF download', { x: CX, y: 1275, size: 36, align: 'center', color: GREY, at: 0.75 });
@@ -108,8 +108,17 @@ function endSet(s) {
   s.sfx('pop', 0.1, { gain: 0.5 });
 }
 
-// "Received a free copy before launch" line for reader quotes.
-function freeCopy(s, { y, at, book }) {
-  small(s, `Read: ${BOOKS[book].title} · Received a free copy before launch`, { y, size: 30, at });
+// "Received a free copy before launch": the brief requires it on screen
+// whenever a reader's story is shown.
+function freeCopy(s, { y = 1268, at = -1 } = {}) {
+  small(s, 'Received a free copy before launch', { y, size: 34, color: GREY, at });
+}
+
+// A labelled horizontal bar for a percentage. pt = pixels per point.
+function pctBar(s, { y, pct, pt, color, text, label, at, out, textColor = CREAM }) {
+  const still = at === -1;
+  small(s, label, { y: y - 36, size: 38, color: INK, at });
+  rect(s, { x: L, y, w: pct * pt, h: 140, color, at, out, grow: !still, sfx: still ? null : 'pop' });
+  small(s, text, { x: L + 28, y: y + 70, size: 58, color: textColor, at: still ? -1 : s.time(at) + 0.25, out });
 }
 // ---- end of brand helpers ----
