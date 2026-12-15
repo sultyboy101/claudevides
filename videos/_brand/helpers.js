@@ -121,4 +121,57 @@ function pctBar(s, { y, pct, pt, color, text, label, at, out, textColor = CREAM 
   rect(s, { x: L, y, w: pct * pt, h: 140, color, at, out, grow: !still, sfx: still ? null : 'pop' });
   small(s, text, { x: L + 28, y: y + 70, size: 58, color: textColor, at: still ? -1 : s.time(at) + 0.25, out });
 }
+
+// ---- Motion from the reference study (references/NOTES.md, techniques 1 and 6) ----
+
+// A hand-drawn ellipse that draws itself on around a key number, with a
+// scribble sound. x, y is the center; rx, ry the radii.
+function drawCircle(s, { x, y, rx, ry, at, out, color = RED, sw = 9, dur = 0.55 }) {
+  s.draw({ at, out, outDur: 0.2, dur, enter: 'none', box: { x, y, w: rx * 2 + sw * 4, h: ry * 2 + sw * 4 } }, (ctx, life) => {
+    const p = s.ease.outQuart(life.p);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = sw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const steps = 90;
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      const a = -2.3 + Math.PI * 2.14 * p * f;
+      const wob = 1 + 0.035 * Math.sin(a * 3 + 0.7);
+      const grow = 1 + 0.07 * f * p; // ends overlap a little, like a pen
+      const px = x + Math.cos(a) * rx * wob * grow;
+      const py = y + Math.sin(a) * ry * wob * grow;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  });
+  if (at !== -1 && at !== undefined) s.sfx('scribble', at, { gain: 0.35, dur });
+}
+
+// A hand-drawn underline that draws itself on from left to right.
+function drawUnderline(s, { x, y, w, at, out, color = RED, sw = 10, dur = 0.4 }) {
+  s.draw({ at, out, outDur: 0.2, dur, enter: 'none', box: { x: x + w / 2, y, w: w + sw * 2, h: 40 } }, (ctx, life) => {
+    const p = s.ease.outQuart(life.p);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = sw;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x, y + 6);
+    ctx.quadraticCurveTo(x + (w * p) / 2, y - 10, x + w * p, y + 2);
+    ctx.stroke();
+    ctx.restore();
+  });
+  if (at !== -1 && at !== undefined) s.sfx('scribble', at, { gain: 0.3, dur });
+}
+
+// One very large number that counts from one value to another with ticks
+// (reference technique 1). x is the left edge, y the top.
+function bigCount(s, value, { from = 0, x = L, y, size = 240, color = INK, prefix = '', suffix = '', decimals = 0, at, out, dur = 1.1 }) {
+  return s.number(value, { from, x, y, size, color, prefix, suffix, decimals, at, out, dur, align: 'left', valign: 'top', font: 'display' });
+}
 // ---- end of brand helpers ----

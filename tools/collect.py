@@ -27,10 +27,9 @@ BASES = {
 def name_for(slug):
     for base, name in BASES.items():
         if slug.startswith(base):
-            rest = slug[len(base):].lstrip("-")
-            if rest == "1x1":
-                return f"{name}-1x1"
-            return f"{name}-{rest}-9x16" if rest else f"{name}-9x16"
+            parts = [p for p in slug[len(base):].split("-") if p]
+            ratio = parts.pop() if parts and parts[-1] in ("1x1", "4x5") else "9x16"
+            return "-".join([name, *parts, ratio])
     raise SystemExit(f"unknown slug {slug}")
 
 

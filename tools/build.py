@@ -87,9 +87,10 @@ def build(slug: str) -> None:
     shutil.copytree(BRAND / "assets", proj / "assets", dirs_exist_ok=True)
     cfg = dict(BASE)
     cfg.update(meta)
-    square = cfg.pop("layout", None) == "square"
+    layout = cfg.pop("layout", None)
+    square = layout in ("square", "4x5")  # both reuse the 9:16 layout, mapped
     if square:
-        cfg["size"] = "1:1"
+        cfg["size"] = {"square": "1:1", "4x5": "4:5"}[layout]
     (proj / "video.json").write_text(json.dumps(cfg, indent=2) + "\n")
     helpers = (BRAND / "helpers.js").read_text()
     body = (proj / "body.js").read_text()
