@@ -1,20 +1,16 @@
 {
-  "title": "Markup vs margin",
-  "theme": "look.json",
+  "theme": "../_brand/look.json",
   "size": "9:16",
   "voice": "af_heart",
+  "pace": 1.15,
   "music": {
-    "style": "calm",
-    "volume": 0.3
+    "style": "upbeat",
+    "volume": 0.2,
+    "seed": 7
   },
   "captions": true,
   "watermark": false,
-  "targetSeconds": 22,
-  "brand": {
-    "accent": "#E4572E",
-    "background": "#F3F1EC",
-    "ink": "#16181B"
-  },
+  "targetSeconds": 20,
   "fonts": [
     {
       "family": "Archivo Wide",
@@ -37,11 +33,11 @@
       "weight": 600
     }
   ],
-  "defaults": "0.6",
-  "pace": 1.2,
   "heard": {
     "$166.67": [
       "$167"
     ]
-  }
+  },
+  "defaults": "0.6",
+  "title": "Markup vs margin"
 }
