@@ -990,5 +990,37 @@
   "understood": 100,
   "music_db_under": 17,
   "verify": "passed"
+ },
+ {
+  "name": "money-set-motion-15s-9x16",
+  "slug": "07-money-set-motion-15s",
+  "title": "The Money Set (motion, 15 s)",
+  "words": 26,
+  "script": "Pricing too low. Short of cash. A costly loan. The Money Set covers all three, in order. Over 800 pages, 15 worksheets, $90 for all three.",
+  "duration": 15.0,
+  "size": "1080x1920",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.1,
+  "understood": 100,
+  "music_db_under": 17,
+  "verify": "passed"
+ },
+ {
+  "name": "money-set-motion-15s-4x5",
+  "slug": "07-money-set-motion-15s-4x5",
+  "title": "The Money Set (motion, 15 s) (4:5)",
+  "words": 26,
+  "script": "Pricing too low. Short of cash. A costly loan. The Money Set covers all three, in order. Over 800 pages, 15 worksheets, $90 for all three.",
+  "duration": 15.0,
+  "size": "1080x1350",
+  "fps": "30/1",
+  "video": "h264",
+  "audio": "aac",
+  "lufs": -14.1,
+  "understood": 100,
+  "music_db_under": 17,
+  "verify": "passed"
  }
 ]

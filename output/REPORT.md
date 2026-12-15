@@ -2,16 +2,16 @@
 
 ## Summary
 
-There are 62 finished videos (19.6 minutes) and 21 static image ads in `output/`. Every video passed the checks below. Everything uses only the facts, prices and reader stories in `video-brief.md`.
+There are 64 finished videos (20.1 minutes) and 21 static image ads in `output/`. Every video passed the checks below. Everything uses only the facts, prices and reader stories in `video-brief.md`.
 
 | Set | Count | Notes |
 |---|---|---|
 | 20-second videos, 9:16 | 7 | The seven main videos |
 | 15-second cuts, 9:16 | 7 | The brief's ad format: hook 0 to 2 s, main idea to 12 s, end card 12 to 15 s |
-| 15-second motion versions, 9:16 | 6 | Counting numbers, hand-drawn circles, a new picture about every second (reference style) |
+| 15-second motion versions, 9:16 | 7 | Counting numbers, hand-drawn circles, a new picture about every second (reference style) |
 | Hook variants, 9:16 | 10 | A question, a bold number or a mistake as the opening |
 | 30-second versions, 9:16 | 5 | One more worked step from the brief |
-| 4:5 feed versions | 20 | 1080 x 1350 for Facebook and Instagram feeds (20 s and 15 s) |
+| 4:5 feed versions | 21 | 1080 x 1350 for Facebook and Instagram feeds (20 s and 15 s) |
 | 1:1 versions | 7 | 1080 x 1080 for X, LinkedIn and Facebook |
 | Static image ads (PNG) | 21 | Seven topics, each in 9:16, 4:5 and 1:1, in `output/static/` |
 | Carousels (4:5 PNG slides plus a PDF each) | 3 | Markup vs margin (7 slides), profit vs cash (6), the true cost of a loan (7), in `output/carousels/` |
@@ -42,7 +42,7 @@ Test it against `markup-margin-15s-9x16.mp4`. The words and facts are the same, 
 
 - **ffprobe:** duration; 1080 x 1920, 1080 x 1350 or 1080 x 1080; 30 fps; H.264 video; AAC audio.
 - **Loudness:** about -14 LUFS, true peak under -1 dBTP.
-- **Speech:** Whisper transcribed each voiceover and matched it against the script. All 62 reached 100%. The captions are built from the same script, so they match the voice word for word.
+- **Speech:** Whisper transcribed each voiceover and matched it against the script. All 64 reached 100%. The captions are built from the same script, so they match the voice word for word.
 - **Frames:** I checked a contact sheet of every video, plus full-size stills of every new scene type and every static ad. In 9:16, text stays out of the top 250 px, the bottom 400 px and the right 140 px.
 - **Content:** I scanned every script and scene for em dashes, banned words and numbers. There are no dashes and no banned words. Every number on screen comes from the brief or is plain arithmetic on it: $66.67 is $166.67 minus $100, 60% is the price minus a 40% margin, 60 months is 5 years, and $25,000 is $125,000 minus $100,000.
 - **Reader stories:** Simone A. and Ingrid L. appear only as the brief summarizes them, with "Received a free copy before launch" on screen for their whole story, in videos and static ads.
@@ -113,6 +113,7 @@ As you asked, auto-compact is off. The setting is in `~/.claude/settings.json` i
 | `add-on-rate-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.1 LUFS | 100% | passed |
 | `loan-cost-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.1 LUFS | 100% | passed |
 | `markup-margin-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.0 LUFS | 100% | passed |
+| `money-set-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.1 LUFS | 100% | passed |
 | `profit-cash-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.2 LUFS | 100% | passed |
 | `quote-ingrid-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.2 LUFS | 100% | passed |
 | `quote-simone-motion-15s-9x16.mp4` | 15.0 s | 1080x1920 | -14.1 LUFS | 100% | passed |
@@ -157,6 +158,7 @@ As you asked, auto-compact is off. The setting is in `~/.claude/settings.json` i
 | `markup-margin-motion-15s-4x5.mp4` | 15.0 s | 1080x1350 | -14.0 LUFS | 100% | passed |
 | `money-set-15s-4x5.mp4` | 15.0 s | 1080x1350 | -14.1 LUFS | 100% | passed |
 | `money-set-4x5.mp4` | 20.0 s | 1080x1350 | -14.1 LUFS | 100% | passed |
+| `money-set-motion-15s-4x5.mp4` | 15.0 s | 1080x1350 | -14.1 LUFS | 100% | passed |
 | `profit-cash-15s-4x5.mp4` | 15.0 s | 1080x1350 | -14.2 LUFS | 100% | passed |
 | `profit-cash-4x5.mp4` | 20.0 s | 1080x1350 | -14.0 LUFS | 100% | passed |
 | `profit-cash-motion-15s-4x5.mp4` | 15.0 s | 1080x1350 | -14.2 LUFS | 100% | passed |
@@ -263,6 +265,9 @@ The 1:1 and 4:5 versions use the same script as their 9:16 video.
 
 **money-set-9x16**, 35 words:
 > Pricing too low. Running short of cash. A costly loan. The Money Set covers all three, in order. Read the numbers. Earn money. Grow it. Over 800 pages and 15 worksheets, all three for $90.
+
+**money-set-motion-15s-9x16**, 26 words:
+> Pricing too low. Short of cash. A costly loan. The Money Set covers all three, in order. Over 800 pages, 15 worksheets, $90 for all three.
 
 **profit-cash-15s-9x16**, 28 words:
 > You made a profit. Where's the cash? A sale is profit the day you make it. If the customer pays 30 days later, your bills still don't wait.
