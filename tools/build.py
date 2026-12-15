@@ -45,7 +45,8 @@ BASE = {
 SQUARE_JS = """
 // ---- 1:1 layout (tools/build.py): map the 9:16 layout into s.safe ----
 function squareStage(s) {
-  const k = Math.min(1, s.safe.h / (BOTTOM - TOP + 40));
+  const bottom = typeof SQ_BOTTOM !== 'undefined' ? SQ_BOTTOM : BOTTOM + 40; // a body may declare its own lowest y
+  const k = Math.min(1, s.safe.h / (bottom - TOP));
   const dx = s.cx - CX;
   const fix = (o = {}) => {
     const r = { ...o };
