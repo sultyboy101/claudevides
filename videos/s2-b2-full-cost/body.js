@@ -53,7 +53,7 @@ export default {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
     head(s, 'Each loaf carries *more*.', { y: TOP + 80, size: 100, at: 0, out: '#total' });
-    head(s, 'Full cost: *$7.53*', { y: TOP + 80, size: 100, at: '#total' });
+    head(s, 'Full cost: *$7.53*', { y: TOP + 80, size: 100, at: s.time('#total') + 0.35 });
     priceBar(s);
     seg(s, 0, -1);
     seg(s, 1, 'shift');

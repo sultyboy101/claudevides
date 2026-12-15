@@ -98,12 +98,12 @@ Branch `claude/videos-remake-hooks-cta`. Same 24 topics, same look and pacing (v
 - [x] 10 `s2-b2-price-rise` → `final-videos/10-book2-price-rise.mp4`
 - [x] 11 `s2-b2-reader-carlos` → `final-videos/11-book2-reader-carlos.mp4`
 - [x] 12 `s2-b2-price-waterfall` → `final-videos/12-book2-price-waterfall.mp4`
-- [ ] 13 `s2-b3-now-or-later` → `final-videos/13-book3-now-or-later.mp4`
-- [ ] 14 `s2-b3-reader-tobias` → `final-videos/14-book3-reader-tobias.mp4`
-- [ ] 15 `s2-b3-extra-payment` → `final-videos/15-book3-extra-payment.mp4`
-- [ ] 16 `s2-b3-refinance` → `final-videos/16-book3-refinance.mp4`
-- [ ] 17 `s2-b3-lease-or-buy` → `final-videos/17-book3-lease-or-buy.mp4`
-- [ ] 18 `s2-b3-loan-or-share` → `final-videos/18-book3-loan-or-share.mp4`
+- [x] 13 `s2-b3-now-or-later` → `final-videos/13-book3-now-or-later.mp4`
+- [x] 14 `s2-b3-reader-tobias` → `final-videos/14-book3-reader-tobias.mp4`
+- [x] 15 `s2-b3-extra-payment` → `final-videos/15-book3-extra-payment.mp4`
+- [x] 16 `s2-b3-refinance` → `final-videos/16-book3-refinance.mp4`
+- [x] 17 `s2-b3-lease-or-buy` → `final-videos/17-book3-lease-or-buy.mp4`
+- [x] 18 `s2-b3-loan-or-share` → `final-videos/18-book3-loan-or-share.mp4`
 - [ ] 19 `s2-ms-start-here` → `final-videos/19-money-set-start-here.mp4`
 - [ ] 20 `s2-ms-the-businesses` → `final-videos/20-money-set-the-businesses.mp4`
 - [ ] 21 `s2-ms-free-chapter` → `final-videos/21-money-set-free-chapter.mp4`

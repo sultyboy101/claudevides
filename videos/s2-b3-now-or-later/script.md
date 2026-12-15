@@ -1,18 +1,13 @@
 # Money now or more later?
 
-## hook {lead=0 hold=0.8}
-Sam can take *$10,000* today, [#later] or $11,500 in three years. Which is worth more?
+## hook {lead=0 hold=0.7}
+Would you take *$10,000* today, [#later] or $11,500 in three years? [#how] Here's how to decide.
 
-## savings {hold=0.8}
-In a 4% savings account, [#grow] today's money would not reach $11,500. [#wait] So waiting wins.
+## savings {hold=0.7}
+Waiting pays about 4.77% a year. [#grow] A 4% savings account can't beat that, [#wait] so if Sam would only save the money, waiting wins.
 
-## loan {hold=0.8}
-But Sam has a cart loan at *6.5%*. [#pay] Paying it down makes today's money worth $12,079.
+## loan {hold=0.9}
+But Sam has a cart loan at *6.5%*. [#pay] Paying it down earns more, [#now] so Sam takes the money now.
 
-## rule {hold=0.9}
-The offer pays about 4.77% a year for waiting. [#beat] If Sam can earn more than that, take the money now.
-
-## book {hold=0.9}
-Book 3 opens with this choice, [#tvm] and the time value of money behind it.
-
-## end {min=2.6}
+## cta {hold=1.8}
+It's chapter 1 of [#title] Business Funding and Returns Made Clear, [#price] a $40 PDF ebook on loans, investors and judging big purchases. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

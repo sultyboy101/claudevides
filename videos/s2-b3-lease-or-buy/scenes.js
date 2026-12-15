@@ -251,68 +251,101 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 17. Book 3, chapter 5 (lease or buy, Table 5.x): Rosa's $45,000 oven.
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 17. Book 3, chapter 5 (lease or buy, Table 5.x): Rosa's $45,000 oven.
 // Lease: 60 payments of $930 at the start of each month, $55,800 in total, worth
 // $46,702.01 today at 7.5% (0.625% a month). Buy: $45,000 less an assumed $8,000
 // end value in today's money ($5,504.73) = $39,495.27. Buying is about $7,200 less.
 
-const KICK = 'Book 3 · Lease or buy';
+const KICK = 'Lease or buy';
 const PX = W / 46702;
 
 export default {
   hook(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Buy the oven, or *lease* it?', { y: TOP + 80, size: 92, at: -1 });
-    statBlock(s, { y: 600, w: 420, h: 300, color: INK, label: 'Buy with a loan', value: '$45,000', valueSize: 74, at: 0.2 });
-    statBlock(s, { x: R - 420, y: 600, w: 420, h: 300, color: RED, label: 'Lease, 5 years', value: '$930', valueSize: 96, at: '#lease' });
-    small(s, 'a month', { x: R - 388, y: 850, size: 40, color: CREAM, at: s.time('#lease') + 0.3 });
-    s.icon('flame', { x: CX, y: 1080, size: 160, color: INK, at: 0.3 });
+    head(s, 'Lease it, or *buy it*?', { y: TOP + 80, size: 100, at: -1 });
+    rect(s, { x: L, y: 620, w: 420, h: 300, color: INK, at: 0.4, sfx: 'pop' });
+    s.icon('key-round', { x: L + 210, y: 730, size: 120, color: CREAM, at: 0.4 });
+    small(s, 'Buy', { x: L + 210, y: 860, size: 56, color: CREAM, align: 'center', at: 0.4 });
+    rect(s, { x: R - 420, y: 620, w: 420, h: 300, color: RED, at: 0.9, sfx: 'pop' });
+    s.icon('calendar-days', { x: R - 210, y: 730, size: 120, color: CREAM, at: 0.9 });
+    small(s, 'Lease', { x: R - 210, y: 860, size: 56, color: CREAM, align: 'center', at: 0.9 });
+    small(s, 'Compare both in today’s money', { y: 1010, size: 44, color: INK, at: '#fair' });
   },
 
   lease(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'The lease', { y: TOP + 80, size: 100, at: 0 });
-    calcRow(s, '60 payments of $930', '$55,800', { y: 560, at: 0.2, size: 56 });
-    small(s, 'Each paid at the start of the month', { y: 625, size: 40, color: GREY, at: 0.2 });
-    statBlock(s, { y: 720, h: 260, color: RED, label: 'Worth today, at 7.5% a year', value: '$46,702', at: '#today', valueSize: 120 });
-    serif(s, 'Payments made later are worth less today, so the total shrinks.', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: s.time('#today') + 1.0 });
+    head(s, "Rosa's *$45,000* oven", { y: TOP + 80, size: 88, at: 0 });
+    calcRow(s, '60 payments of $930', '$55,800', { y: 640, at: '#lease', size: 56 });
+    small(s, 'Each paid at the start of the month', { y: 705, size: 40, color: GREY, at: '#lease' });
+    statBlock(s, { y: 790, h: 250, color: RED, label: 'Lease, worth today at 7.5% a year', value: '$46,702', at: '#today', valueSize: 116 });
+    serif(s, 'Payments made later are worth less today.', { x: L, y: 1090, size: 46, color: BODY, valign: 'top', at: s.time('#today') + 1.0 });
   },
 
   buy(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Buying', { y: TOP + 80, size: 100, at: 0 });
-    calcRow(s, 'Price today', '$45,000', { y: 560, at: 0.2, size: 56 });
-    rule(s, { y: 620, color: SAND, at: '#keep' });
-    calcRow(s, 'Oven’s value in 5 years', '$8,000', { y: 680, at: '#keep', size: 56 });
-    small(s, 'An assumption for this example', { y: 745, size: 40, color: GREY, at: '#keep' });
-    calcRow(s, 'Worth today', '−$5,505', { y: 840, at: '$8,000', size: 56, valueColor: RED });
-    s.icon('key-round', { x: CX, y: 1060, size: 160, color: INK, at: 'owns' });
-  },
-
-  result(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Buying: about *$7,200* less', { y: TOP + 80, size: 88, at: '#less' });
+    head(s, 'Buying', { y: TOP + 80, size: 100, at: 0, out: '#less' });
+    head(s, 'Buying: about *$7,200* less', { y: TOP + 80, size: 88, at: s.time('#less') + 0.35 });
     small(s, 'Cost in today’s money', { y: 630, size: 40, color: GREY, at: 0 });
     small(s, 'Lease', { y: 690, size: 42, color: INK, at: 0.2 });
     rect(s, { x: L, y: 720, w: W, h: 130, color: RED, at: 0.2, grow: true, sfx: 'pop' });
     small(s, '$46,702', { x: L + 28, y: 785, size: 60, color: CREAM, at: 0.5 });
-    small(s, 'Buy', { y: 900, size: 42, color: INK, at: 'money' });
-    rect(s, { x: L, y: 930, w: 39495 * PX, h: 130, color: INK, at: 'money', grow: true, sfx: 'pop' });
-    small(s, '$39,495', { x: L + 28, y: 995, size: 60, color: CREAM, at: s.time('money') + 0.3 });
+    small(s, 'Buy', { y: 900, size: 42, color: INK, at: '#keep' });
+    rect(s, { x: L, y: 930, w: 39495 * PX, h: 130, color: INK, at: '#keep', grow: true, sfx: 'pop' });
+    small(s, '$39,495', { x: L + 28, y: 995, size: 60, color: CREAM, at: s.time('#keep') + 0.3 });
     rect(s, { x: L + 39495 * PX, y: 930, w: W - 39495 * PX, h: 130, stroke: RED, sw: 4, at: '#less' });
     small(s, '$7,207 less', { x: R, y: 1110, size: 44, color: RED, align: 'right', at: '#less' });
+    small(s, '$45,000 less the oven’s value after 5 years\n(say $8,000), counted in today’s money', { y: 1200, size: 34, color: GREY, at: s.time('#keep') + 0.8 });
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 3, 'Chapter 5: The True Cost of Borrowing', 'Why lease, then? When leasing can still be the right choice', { at: 0, extraAt: '#why' });
-  },
-
-  end(s) {
-    endBook2(s, 3);
+  cta(s) {
+    ctaBook(s, 3);
   },
 };

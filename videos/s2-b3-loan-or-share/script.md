@@ -1,18 +1,13 @@
 # Borrow it, or sell a share?
 
-## hook {lead=0 hold=0.8}
-Dev needs *$30,000* for a big contract. [#offer] A relative can lend it, or take a 10% share of the business.
+## hook {lead=0 hold=0.7}
+Borrow the money, or give up a share of your business? [#costs] Here's what each one costs.
 
-## loan {hold=0.8}
-Borrowed at 6% for nine months, [#interest] the money costs $1,350 in interest.
+## loan {hold=0.7}
+Dev needs *$30,000*. [#interest] Borrowed at 6% for nine months, it costs $1,350 in interest.
 
-## share {hold=0.8}
-That year, the business made $179,000 of profit. [#claim] A 10% share claims $17,900 of it.
+## share {hold=0.9}
+A 10% share would claim *$17,900* of that year's profit, [#later] plus 10% of every later year, and of any sale.
 
-## later {hold=0.9}
-And the share keeps going. [#sale] It claims 10% of every later year, and of any sale.
-
-## book {hold=0.9}
-Book 3 shows when a loan is far cheaper, [#fits] and when a share still makes sense.
-
-## end {min=2.6}
+## cta {hold=1.8}
+It's chapter 7 of [#title] Business Funding and Returns Made Clear, [#price] a $40 PDF ebook on loans, investors and judging big purchases. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

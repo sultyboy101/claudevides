@@ -1,9 +1,9 @@
-// Series 2, video 15. Book 3, section 4.5 (Table 4.5): Sam's cart loan, $20,000 at 6.5%,
+// Remake, video 15. Book 3, section 4.5 (Table 4.5): Sam's cart loan, $20,000 at 6.5%,
 // $4,500 a year. After year 1 the balance is $16,800; interest still to pay $3,096.07.
 // An extra $5,000 at the start of year 2: interest $1,557.30, saving $1,538.77,
 // loan ends in year 4 instead of year 6 (final payment $4,357.30).
 
-const KICK = 'Book 3 · Paying early';
+const KICK = 'Paying a loan early';
 const NO = [16800, 13392, 9762.48, 5897.04, 1780.35, 0];
 const YES = [16800, 8067, 4091.36, 0];
 const BASE = 1110, KH = 430 / 16800, GW = W / 6, BW = 56;
@@ -27,52 +27,39 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'An extra *$5,000* on a loan?', { y: TOP + 80, size: 92, at: '#spare' });
-    statBlock(s, { y: 580, h: 250, color: INK, label: 'Sam’s cart loan, still owed', value: '$16,800', at: -1, grow: false });
-    calcRow(s, 'Interest rate', '6.5%', { y: 900, at: '6.5%', size: 56 });
-    rule(s, { y: 960, color: SAND, at: '6.5%' });
-    calcRow(s, 'Payment', '$4,500 a year', { y: 1020, at: s.time('6.5%') + 0.4, size: 56 });
-    s.icon('hand-coins', { x: CX, y: 1170, size: 110, color: RED, at: '#spare' });
-  },
-
-  plan(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Interest still to pay: *$3,096*', { y: TOP + 80, size: 84, at: '#interest' });
-    axis(s);
-    bars(s, NO, { color: GREY, off: 4, at: 0.2 });
-    rect(s, { x: L, y: 1220, w: 30, h: 30, color: GREY, at: 0.2 });
-    small(s, 'No extra payment: ends in year 6', { x: L + 44, y: 1235, size: 40, color: INK, at: 0.2 });
+    head(s, 'What one *extra payment* saves', { y: TOP + 80, size: 96, at: -1 });
+    s.icon('hand-coins', { x: CX, y: 860, size: 260, color: INK, at: 0.4 });
+    small(s, 'Spare cash + a business loan', { x: CX, y: 1080, size: 48, color: RED, align: 'center', at: '#save' });
   },
 
   extra(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'With $5,000 extra: *$1,557*', { y: TOP + 80, size: 84, at: '#less' });
+    head(s, '*$16,800* left at 6.5%', { y: TOP + 80, size: 84, at: 0, out: '#less' });
+    head(s, 'Saves *$1,538.77*', { y: TOP + 80, size: 96, at: s.time('#less') + 0.35 });
     axis(s);
-    bars(s, NO, { color: GREY, off: 4, at: -1 });
-    bars(s, YES.slice(1), { color: RED, off: 4 + BW + 8 + GW, at: 'extra' });
-    rect(s, { x: L + 4 + BW + 8, y: BASE - 16800 * KH, w: BW, h: 16800 * KH, color: RED, at: -1 });
-    rect(s, { x: L, y: 1220, w: 30, h: 30, color: RED, at: 'extra' });
-    small(s, 'Extra $5,000 in year 2: ends in year 4', { x: L + 44, y: 1235, size: 40, color: INK, at: 'extra' });
+    bars(s, NO, { color: GREY, off: 4, at: 0.2 });
+    rect(s, { x: L + 4 + BW + 8, y: BASE - 16800 * KH, w: BW, h: 16800 * KH, color: RED, at: '#extra' });
+    bars(s, YES.slice(1), { color: RED, off: 4 + BW + 8 + GW, at: s.time('#extra') + 0.3 });
+    rect(s, { x: L, y: 1200, w: 30, h: 30, color: GREY, at: 0.2 });
+    small(s, 'No extra payment: ends in year 6', { x: L + 44, y: 1215, size: 40, color: INK, at: 0.2 });
+    rect(s, { x: L, y: 1250, w: 30, h: 30, color: RED, at: '#early' });
+    small(s, 'Extra $5,000 in year 2: ends in year 4', { x: L + 44, y: 1265, size: 40, color: INK, at: '#early' });
   },
 
-  result(s) {
+  check(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'One payment, *two years* sooner', { y: TOP + 80, size: 88, at: '#early' });
-    statBlock(s, { y: 580, h: 260, color: RED, label: 'Interest saved', value: '$1,538.77', at: '$1,539', valueSize: 110 });
-    calcRow(s, 'Loan ends in', 'Year 4, not 6', { y: 920, at: '#early', size: 52 });
-    rule(s, { y: 980, color: SAND, at: '#early' });
-    serif(s, 'Sam stops paying $4,500 a year two years sooner, so that cash stays in the business.', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: s.time('#early') + 0.6 });
+    head(s, 'Before you pay early', { y: TOP + 80, size: 96, at: 0 });
+    rect(s, { x: L, y: 640, w: W, h: 200, color: INK, at: 'penalty', grow: true, sfx: 'pop' });
+    s.icon('file-warning', { x: L + 100, y: 740, size: 110, color: CREAM, at: s.time('penalty') + 0.2 });
+    s.text('Any prepayment\npenalty?', { x: L + 200, y: 740, align: 'left', size: 56, font: 'display', color: CREAM, at: s.time('penalty') + 0.2, sfx: false, lineHeight: 1.1 });
+    rect(s, { x: L, y: 880, w: W, h: 200, color: RED, at: '#cash', grow: true, sfx: 'pop' });
+    s.icon('wallet', { x: L + 100, y: 980, size: 110, color: CREAM, at: s.time('#cash') + 0.2 });
+    s.text('Cash kept back\nfor a bad month', { x: L + 200, y: 980, align: 'left', size: 56, font: 'display', color: CREAM, at: s.time('#cash') + 0.2, sfx: false, lineHeight: 1.1 });
   },
 
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 3, 'Chapter 4: Business Loans and How They Are Repaid', 'Before paying early: check for a prepayment penalty, and keep a cash buffer', { at: 0, extraAt: '#penalty' });
-  },
-
-  end(s) {
-    endBook2(s, 3);
+  cta(s) {
+    ctaBook(s, 3);
   },
 };

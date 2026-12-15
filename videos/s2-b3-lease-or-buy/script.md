@@ -1,18 +1,13 @@
 # Lease the oven or buy it?
 
-## hook {lead=0 hold=0.8}
-Rosa can buy a *$45,000* oven with a loan, [#lease] or lease one for $930 a month.
+## hook {lead=0 hold=0.7}
+Should you lease equipment or buy it? [#fair] Here's how to compare them fairly.
 
-## lease {hold=0.8}
-The 60 lease payments total $55,800, [#today] worth about $46,700 in today's money.
+## lease {hold=0.7}
+Rosa needs a *$45,000* oven. [#lease] Leasing costs $930 a month for five years, [#today] or $46,700 in today's money.
 
-## buy {hold=0.8}
-Buying costs $45,000, [#keep] and after five years Rosa owns an oven, say worth $8,000.
+## buy {hold=0.9}
+Buying costs $45,000, [#keep] and she keeps the oven. [#less] In today's money, buying costs about *$7,200* less.
 
-## result {hold=0.9}
-Counted in today's money, [#less] buying costs about *$7,200* less.
-
-## book {hold=0.9}
-Book 3 works through this choice, [#why] and when leasing can still be the right call.
-
-## end {min=2.6}
+## cta {hold=1.8}
+It's chapter 5 of [#title] Business Funding and Returns Made Clear, [#price] a $40 PDF ebook on loans, investors and judging big purchases. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

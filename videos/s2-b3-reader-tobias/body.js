@@ -1,4 +1,4 @@
-// Series 2, video 14. Reader quote, word for word: Tobias W., operations manager
+// Remake, video 14. Reader quote, word for word: Tobias W., operations manager
 // (cleared for ads; "Received a free copy before launch" stays on screen).
 // Book 3, chapters 10 and 11: Hearth's third oven. $48,000 now; cash $10k, $13k, $15k,
 // $15k, $15k, $19k (with $4k resale). Payback 3.67 years. At 10%: $61,388.46 of future
@@ -19,28 +19,21 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    rect(s, { x: L, y: TOP + 90, w: 14, h: 70, color: RED, at: -1 });
-    serif(s, Q1, { x: L, y: TOP + 200, size: 76, weight: 600, color: INK, valign: 'top', at: -1 });
-    s.icon('briefcase', { x: CX, y: 930, size: 200, color: INK, at: '#case' });
+    head(s, 'Need a big purchase *approved*?', { y: TOP + 80, size: 96, at: -1 });
+    rect(s, { x: L, y: 660, w: 14, h: 70, color: RED, at: '#tobias' });
+    serif(s, Q1, { x: L, y: 760, size: 60, weight: 600, color: INK, valign: 'top', at: '#tobias' });
+    rect(s, { x: L, y: 980, w: W, h: 150, color: RED, at: '#meeting', grow: true, sfx: 'pop' });
+    s.icon('circle-check', { x: L + 80, y: 1055, size: 80, color: CREAM, at: s.time('#meeting') + 0.2 });
+    s.text('Approved in one meeting', { x: L + 150, y: 1055, align: 'left', size: 42, font: 'display', color: CREAM, at: s.time('#meeting') + 0.2, sfx: false });
     byline(s);
   },
 
   oven(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'One example: a *bakery oven*', { y: TOP + 80, size: 88, at: 0 });
-    s.icon('flame', { x: CX, y: 720, size: 200, color: INK, at: 0.3 });
-    calcRow(s, 'The oven', '$45,000', { y: 900, at: '#cost', size: 52 });
-    calcRow(s, 'Installing it', '$3,000', { y: 980, at: s.time('#cost') + 0.3, size: 52 });
-    rect(s, { x: L, y: 1050, w: W, h: 160, color: RED, at: '$48,000', sfx: 'pop' });
-    small(s, 'Paid now', { x: L + 32, y: 1130, size: 44, color: CREAM, at: '$48,000' });
-    s.text('$48,000', { x: R - 32, y: 1130, align: 'right', size: 80, font: 'display', color: CREAM, at: '$48,000', sfx: false });
-  },
-
-  payback(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Paid back in *3.67 years*', { y: TOP + 80, size: 88, at: 0 });
+    head(s, 'A *$48,000* oven', { y: TOP + 80, size: 80, at: 0, out: '#back' });
+    head(s, 'Paid back in *3.67 years*', { y: TOP + 80, size: 88, at: s.time('#back') + 0.35 });
+    small(s, 'Oven $45,000, installing it $3,000', { y: 520, size: 40, color: INK, at: '#cost', out: '#back' });
     small(s, 'Cash so far, $ thousands, by year', { y: 600, size: 40, color: GREY, at: 0 });
     rect(s, { x: L, y: Z - 2, w: W, h: 4, color: INK, at: 0, overlap: true });
     CUM.forEach((v, i) => {
@@ -67,22 +60,7 @@ export default {
     small(s, 'Worth more than it costs, after waiting for the cash', { y: 1150, size: 40, color: INK, at: s.time('more') + 0.4 });
   },
 
-  approved(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    rect(s, { x: L, y: TOP + 90, w: 14, h: 70, color: RED, at: 0 });
-    serif(s, Q2, { x: L, y: TOP + 200, size: 58, weight: 600, color: INK, valign: 'top', at: 0.1 });
-    byline(s);
-  },
-
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 3, 'Chapter 10: Payback and Return on Investment', 'Chapter 11: Net Present Value', { at: 'Book' });
-    small(s, 'Tobias W., operations manager', { y: 1200, size: 42, color: INK, at: 0 });
-    small(s, 'Received a free copy before launch', { y: 1258, size: 40, color: INK, at: 0 });
-  },
-
-  end(s) {
-    endBook2(s, 3);
+  cta(s) {
+    ctaBook(s, 3);
   },
 };

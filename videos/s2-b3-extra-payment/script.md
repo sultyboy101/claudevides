@@ -1,18 +1,13 @@
 # What one extra loan payment saves
 
-## hook {lead=0 hold=0.8}
-Sam owes *$16,800* on a cart loan at 6.5%. [#spare] What would an extra $5,000 payment do?
+## hook {lead=0 hold=0.7}
+Got spare cash and a business loan? [#save] Here's what one extra payment can save.
 
-## plan {hold=0.8}
-Paying $4,500 a year, [#interest] Sam would pay $3,096 more in interest.
+## extra {hold=0.7}
+Sam owes *$16,800* on a cart loan at 6.5%. [#extra] Paying an extra $5,000 now [#less] cuts the interest by about $1,539, [#early] and the loan ends two years early.
 
-## extra {hold=0.8}
-Pay the extra $5,000 now, [#less] and the interest drops to $1,557.
+## check {hold=0.9}
+First, check for a prepayment penalty, [#cash] and keep enough cash for a bad month.
 
-## result {hold=0.9}
-That saves about *$1,539*, [#early] and the loan ends two years early.
-
-## book {hold=0.9}
-Book 3 also shows what to check first: [#penalty] a prepayment penalty, and enough cash kept for a bad month.
-
-## end {min=2.6}
+## cta {hold=1.8}
+It's in chapter 4 of [#title] Business Funding and Returns Made Clear, [#price] a $40 PDF ebook on loans, investors and judging big purchases. [#url] Read a free chapter at {marginandmodel.com|margin and model dot com}.

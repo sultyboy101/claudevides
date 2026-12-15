@@ -251,12 +251,57 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 18. Book 3, chapter 7 "Dev's $30,000" (Table 7.2): a relative's
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 18. Book 3, chapter 7 "Dev's $30,000" (Table 7.2): a relative's
 // $30,000 as a loan (an assumed 6% for nine months: $1,350 interest) or as an assumed
 // 10% share. Harbor's profit that year: $179,000, so the share claims $17,900, more
 // than 13 times the interest, plus 10% of later profits and of any sale.
 
-const KICK = 'Book 3 · Loan or share';
+const KICK = 'Loan or share';
 const CA = L + 300, CB = L + 600;
 
 function cell(s, str, x, y, at, color = INK, maxWidth = 270) {
@@ -267,61 +312,38 @@ export default {
   hook(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Borrow it, or *sell a share*?', { y: TOP + 80, size: 92, at: -1 });
-    statBlock(s, { y: 580, h: 250, color: INK, label: 'Dev needs, for a big contract', value: '$30,000', at: -1, grow: false });
-    rect(s, { x: L, y: 880, w: W, h: 150, stroke: INK, at: 'lend' });
-    s.icon('handshake', { x: L + 80, y: 955, size: 80, color: INK, at: 'lend' });
-    small(s, 'A loan from a relative', { x: L + 150, y: 955, size: 50, color: INK, at: 'lend' });
-    rect(s, { x: L, y: 1060, w: W, h: 150, color: RED, at: '10%', sfx: 'pop' });
-    s.icon('pie-chart', { x: L + 80, y: 1135, size: 80, color: CREAM, at: '10%' });
-    small(s, 'Or a 10% share', { x: L + 150, y: 1135, size: 50, color: CREAM, at: '10%' });
+    head(s, 'Borrow it, or *sell a share*?', { y: TOP + 80, size: 96, at: -1 });
+    rect(s, { x: L, y: 700, w: W, h: 150, stroke: INK, at: 0.4 });
+    s.icon('handshake', { x: L + 80, y: 775, size: 80, color: INK, at: 0.4 });
+    small(s, 'Loan: repay it with interest', { x: L + 150, y: 775, size: 42, color: INK, at: 0.4 });
+    rect(s, { x: L, y: 880, w: W, h: 150, color: RED, at: 'share', sfx: 'pop' });
+    s.icon('pie-chart', { x: L + 80, y: 955, size: 80, color: CREAM, at: 'share' });
+    small(s, 'Share: give up some profit', { x: L + 150, y: 955, size: 42, color: CREAM, at: 'share' });
   },
 
   loan(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'The loan', { y: TOP + 80, size: 100, at: 0 });
-    calcRow(s, '$30,000 × 6% × 9 ÷ 12', '', { y: 580, at: 0.2, size: 52, labelSize: 52 });
-    statBlock(s, { y: 680, h: 260, color: INK, label: 'Interest for nine months', value: '$1,350', at: '#interest', valueSize: 120 });
-    small(s, 'The 6% rate is an assumption for this example', { y: 1010, size: 40, color: GREY, at: s.time('#interest') + 0.5 });
+    head(s, 'Dev needs *$30,000*', { y: TOP + 80, size: 96, at: 0 });
+    calcRow(s, '$30,000 × 6% × 9 ÷ 12', '', { y: 640, at: '#interest', size: 52, labelSize: 52 });
+    statBlock(s, { y: 720, h: 260, color: INK, label: 'Loan interest, nine months', value: '$1,350', at: s.time('#interest') + 0.8, valueSize: 120 });
+    small(s, 'The 6% rate is an assumption for this example', { y: 1040, size: 40, color: GREY, at: s.time('#interest') + 1.3 });
   },
 
   share(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'The share', { y: TOP + 80, size: 100, at: 0 });
-    calcRow(s, 'Profit that year', '$179,000', { y: 580, at: '$179,000', size: 56 });
-    small(s, 'First year’s claim', { y: 700, size: 40, color: GREY, at: '#claim' });
-    small(s, 'Loan interest $1,350', { y: 760, size: 42, color: INK, at: '#claim' });
-    rect(s, { x: L, y: 790, w: W * 1350 / 17900, h: 110, color: INK, at: '#claim', grow: true });
-    small(s, '10% share $17,900', { y: 950, size: 42, color: INK, at: s.time('#claim') + 0.6 });
-    rect(s, { x: L, y: 980, w: W, h: 110, color: RED, at: s.time('#claim') + 0.6, grow: true, sfx: 'pop' });
-    small(s, 'More than 13 times the interest', { y: 1150, size: 44, color: RED, at: s.time('#claim') + 1.4 });
+    head(s, 'The *10% share*', { y: TOP + 80, size: 100, at: 0 });
+    calcRow(s, 'Profit that year', '$179,000', { y: 580, at: 0.3, size: 56 });
+    small(s, 'First year’s cost', { y: 680, size: 40, color: GREY, at: '$17,900' });
+    small(s, 'Loan interest $1,350', { y: 740, size: 42, color: INK, at: '$17,900' });
+    rect(s, { x: L, y: 770, w: W * 1350 / 17900, h: 100, color: INK, at: '$17,900', grow: true });
+    small(s, '10% share $17,900', { y: 920, size: 42, color: INK, at: s.time('$17,900') + 0.5 });
+    rect(s, { x: L, y: 950, w: W, h: 100, color: RED, at: s.time('$17,900') + 0.5, grow: true, sfx: 'pop' });
+    small(s, 'Plus 10% of every later year, and of any sale', { y: 1120, size: 42, color: RED, at: '#later' });
   },
 
-  later(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    head(s, 'And the share *keeps going*.', { y: TOP + 80, size: 92, at: 0 });
-    cell(s, 'Loan', CA, 600, 0.2, GREY);
-    cell(s, '10% share', CB, 600, 0.2, RED);
-    rule(s, { y: 670, color: INK, at: 0.2 });
-    const rows = [['Later years', 'Nothing', '10% of profit', '#sale'], ['If sold', 'Nothing', '10% of the price', 'sale'], ['If it fails', 'Dev still owes it', 'Relative loses it', s.time('sale') + 0.8]];
-    rows.forEach(([a, b, c, cue], i) => {
-      const y = 700 + i * 150;
-      cell(s, a, L, y, cue, GREY, 220);
-      cell(s, b, CA, y, cue, INK);
-      cell(s, c, CB, y, cue, RED, 264);
-      if (i < 2) rule(s, { y: y + 125, color: SAND, at: cue });
-    });
-  },
-
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 3, 'Chapter 7: Owner Money and Self-Funding', 'Table 7.2: the $30,000 as a loan or as a 10% share', { at: 0, extraAt: '#fits' });
-  },
-
-  end(s) {
-    endBook2(s, 3);
+  cta(s) {
+    ctaBook(s, 3);
   },
 };

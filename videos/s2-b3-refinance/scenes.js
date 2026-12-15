@@ -251,35 +251,79 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 16. Book 3, section 4.5, "Hearth Bakery: Is Refinancing Worth It?"
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 16. Book 3, section 4.5, "Hearth Bakery: Is Refinancing Worth It?"
 // (Table 4.6). After 24 payments: balance $32,208.84, 36 payments of $1,001.90 left at 7.5%.
 // Offer: an assumed 6% for 36 months, $750 fee. New payment $979.86: $22.04 a month,
 // $793.44 over 36 months, net $43.44. The fee takes 34 months to earn back. Rosa keeps the loan.
 
-const KICK = 'Book 3 · Refinancing';
+const KICK = 'Refinancing';
 const SQ = 62, SG = (W - 12 * SQ) / 11;
 
 export default {
   hook(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Switch to a *lower rate*?', { y: TOP + 80, size: 96, at: -1 });
-    statBlock(s, { y: 580, w: 420, h: 260, color: INK, label: 'Rosa’s loan', value: '7.5%', valueSize: 110, at: '7.5%' });
-    statBlock(s, { x: R - 420, y: 580, w: 420, h: 260, color: RED, label: 'New offer', value: '6%', valueSize: 110, at: 0.2 });
-    calcRow(s, 'Still owed', '$32,208.84', { y: 930, at: '#q', size: 52 });
-    rule(s, { y: 990, color: SAND, at: '#q' });
-    calcRow(s, 'Monthly payments left', '36', { y: 1050, at: s.time('#q') + 0.4, size: 52 });
+    head(s, 'Is a lower rate *worth switching*?', { y: TOP + 80, size: 88, at: -1 });
+    statBlock(s, { y: 720, w: 420, h: 260, color: INK, label: 'Your loan now', value: '7.5%', valueSize: 110, at: 0.4 });
+    statBlock(s, { x: R - 420, y: 720, w: 420, h: 260, color: RED, label: 'New offer', value: '6%', valueSize: 110, at: 'lower' });
+    small(s, 'Check it before you switch', { y: 1070, size: 48, color: INK, at: '#worth' });
   },
 
   saving(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
     head(s, '*$22* a month less', { y: TOP + 80, size: 100, at: 0 });
-    calcRow(s, 'Payment now, at 7.5%', '$1,001.90', { y: 630, at: 0.2, size: 52 });
-    calcRow(s, 'New payment, at 6%', '$979.86', { y: 710, at: 0.6, size: 52 });
-    rule(s, { y: 770, at: 1.0 });
-    calcRow(s, 'Saving each month', '$22.04', { y: 830, at: 1.0, size: 52, valueColor: RED });
-    statBlock(s, { y: 930, h: 240, color: RED, label: 'Saving over 36 months', value: '$793.44', at: '#total' });
+    calcRow(s, 'Payment now, at 7.5%', '$1,001.90', { y: 680, at: 0.2, size: 52 });
+    small(s, '36 payments left', { y: 610, size: 40, color: GREY, at: '#left' });
+    calcRow(s, 'New payment, at 6%', '$979.86', { y: 760, at: 0.6, size: 52 });
+    rule(s, { y: 820, at: 1.0 });
+    calcRow(s, 'Saving each month', '$22.04', { y: 880, at: 1.0, size: 52, valueColor: RED });
+    statBlock(s, { y: 970, h: 240, color: RED, label: 'Saving over 36 months', value: '$793.44', at: '#total' });
   },
 
   fee(s) {
@@ -290,30 +334,18 @@ export default {
     for (let i = 0; i < 36; i++) {
       const x = L + (i % 12) * (SQ + SG), y = 640 + Math.floor(i / 12) * (SQ + SG);
       rect(s, { x, y, w: SQ, h: SQ, stroke: INK, sw: 3, at: 0.2 });
-      const t = i < 34 ? s.time('#back') + i * 0.06 : s.time('#net') + (i - 34) * 0.2;
+      const t = i < 34 ? s.time('fee') + 0.3 + i * 0.05 : s.time('#net') + (i - 34) * 0.2;
       rect(s, { x, y, w: SQ, h: SQ, color: i < 34 ? GREY : RED, at: t, sfx: i === 0 || i === 34 ? 'pop' : null });
     }
-    rect(s, { x: L, y: 920, w: 30, h: 30, color: GREY, at: '#back' });
-    small(s, 'Months 1 to 34: earning back the fee', { x: L + 44, y: 935, size: 40, color: INK, at: '#back' });
+    rect(s, { x: L, y: 920, w: 30, h: 30, color: GREY, at: s.time('fee') + 0.3 });
+    small(s, 'Months 1 to 34: earning back the fee', { x: L + 44, y: 935, size: 40, color: INK, at: s.time('fee') + 0.3 });
     rect(s, { x: L, y: 990, w: 30, h: 30, color: RED, at: '#net' });
     small(s, 'Months 35 and 36: ahead', { x: L + 44, y: 1005, size: 40, color: INK, at: '#net' });
     calcRow(s, 'Net saving', '$43.44', { y: 1110, at: s.time('#net') + 0.5, size: 64, valueColor: RED });
+    small(s, 'Rosa keeps the loan.', { y: 1210, size: 52, color: INK, at: '#keep' });
   },
 
-  keep(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Rosa keeps *the loan*.', { y: TOP + 80, size: 100, at: 0 });
-    s.icon('trending-down', { x: CX, y: 720, size: 220, color: INK, at: '#late' });
-    serif(s, 'Late in a loan the balance is small, so even a big rate cut saves little.', { x: L, y: 900, size: 52, weight: 600, color: INK, valign: 'top', at: 'saves' });
-  },
-
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 3, 'Chapter 4: Business Loans and How They Are Repaid', 'Months to break even = costs of switching ÷ monthly saving', { at: 0, extraAt: '#switch' });
-  },
-
-  end(s) {
-    endBook2(s, 3);
+  cta(s) {
+    ctaBook(s, 3);
   },
 };

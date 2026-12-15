@@ -347,7 +347,7 @@ export default {
     s.camera([]);
     kicker(s, 2, KICK, { at: -1 });
     head(s, 'Markup says *$158*.', { y: TOP + 80, size: 84, at: 0, out: '#charge' });
-    head(s, 'Dev charges *$180*.', { y: TOP + 80, size: 84, at: '#charge' });
+    head(s, 'Dev charges *$180*.', { y: TOP + 80, size: 84, at: s.time('#charge') + 0.35 });
     small(s, '$0', { x: L, y: Y - 40, size: 38, color: GREY, at: -1 });
     small(s, '$310 value', { x: R, y: Y - 40, size: 38, color: GREY, align: 'right', at: -1 });
     bar(s, 0, 95, SAND, -1);

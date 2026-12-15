@@ -251,78 +251,106 @@ function endSet2(s) {
 }
 // ---- end of series 2 helpers ----
 
-// Series 2, video 13. Book 3, chapter 1 (Tables 1.1 and 1.4): Sam's offer,
+// ---- Remake helpers (hook first, spoken CTA; PLAN.md "Remake") ----
+
+// One line per book for the spoken and on-screen CTA.
+const SUBJECT = {
+  1: 'On reading your numbers and managing cash',
+  2: 'On setting prices that leave a real profit',
+  3: 'On loans, investors and judging big purchases',
+};
+
+// CTA card for one book, built while the voice says it. Script markers:
+// [#title] before the book's title, [#price] before "$40", [#url] before
+// "Read a free chapter".
+function ctaBook(s, n, { title = '#title', price = '#price', url = '#url' } = {}) {
+  s.camera([]);
+  const c = BOOKS[n].color;
+  kicker(s, n, `Book ${n} of The Money Set`, { at: 0 });
+  cover(s, n, { x: L + 165, y: 548, w: 330, at: 0.1 });
+  const tx = L + 372;
+  serif(s, BOOKS[n].title, { x: tx, y: 336, size: 52, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$40', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'PDF ebook', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: c, h: 8, at: s.time(price) + 0.6 });
+  serif(s, SUBJECT[n], { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, 'Read a free chapter first', { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Or all three books in The Money Set: $90', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+
+// CTA card for The Money Set. Same markers as ctaBook.
+function ctaSet(s, { title = '#title', price = '#price', url = '#url', urlLine = 'Read a free chapter first' } = {}) {
+  s.camera([]);
+  kicker(s, 0, 'The Money Set', { at: 0 });
+  s.image('assets/money-set-mockup.jpg', { x: L + 200, y: 528, w: 400, frame: 'none', radius: 0, shadow: false, at: 0.1, enter: 'rise' });
+  const tx = L + 430;
+  serif(s, 'All three books as PDF ebooks', { x: tx, y: 350, size: 50, weight: 600, color: INK, maxWidth: R - tx, valign: 'top', at: title });
+  s.text('$90', { x: tx, y: 560, align: 'left', valign: 'top', size: 120, font: 'display', color: INK, at: price, sfx: 'pop' });
+  small(s, 'for all three', { x: tx, y: 720, size: 46, color: INK, at: price });
+  rule(s, { y: 806, color: INK, h: 8, at: s.time(price) + 0.6 });
+  serif(s, 'Cash flow, pricing and funding, with 15 worksheets', { x: L, y: 840, size: 54, weight: 600, color: INK, valign: 'top', at: s.time(price) + 0.6 });
+  serif(s, urlLine, { x: L, y: 1030, size: 46, color: BODY, valign: 'top', at: url });
+  small(s, 'marginandmodel.com', { x: L, y: 1130, size: 66, color: RED, at: s.time(url) + 0.5 });
+  small(s, 'Instant PDF download', { x: L, y: 1230, size: 36, color: GREY, at: s.time(url) + 1.0 });
+}
+// ---- end of remake helpers ----
+
+// Remake, video 13. Book 3, chapter 1 (Tables 1.1 and 1.4): Sam's offer,
 // $10,000 today or $11,500 in three years. At 4%: $11,249, so wait. At 6.5%
 // (paying down the cart loan): $12,079, so take it now. Break-even rate 4.77%.
 
-const KICK = 'Book 3 · Time value';
+const KICK = 'Time value of money';
 const C1 = L + 560, C2 = R;
 const YEARS = [['Today', '$10,000', '$10,000'], ['After 1 year', '$10,400', '$10,650'], ['After 2 years', '$10,816', '$11,342'], ['After 3 years', '$11,249', '$12,079']];
 
 function table(s, { a4 = -1, a65 = null, verdict4 = -1 }) {
-  small(s, '$10,000 grows to', { y: 600, size: 40, color: GREY, at: -1 });
-  s.text('4%', { x: C1, y: 600, align: 'right', size: 46, font: 'display', color: INK, at: a4, sfx: false });
-  if (a65 !== null) s.text('6.5%', { x: C2, y: 600, align: 'right', size: 46, font: 'display', color: RED, at: a65, sfx: false });
+  small(s, '$10,000 grows to', { y: 640, size: 40, color: GREY, at: -1 });
+  s.text('4%', { x: C1, y: 640, align: 'right', size: 46, font: 'display', color: INK, at: a4, sfx: false });
+  if (a65 !== null) s.text('6.5%', { x: C2, y: 640, align: 'right', size: 46, font: 'display', color: RED, at: a65, sfx: false });
   YEARS.forEach(([lab, v4, v65], i) => {
-    const y = 690 + i * 80;
+    const y = 730 + i * 80;
     const t4 = a4 === -1 ? -1 : s.time(a4) + i * 0.3;
     small(s, lab, { y, size: 40, color: INK, at: a4 === -1 ? -1 : s.time(a4) });
     s.text(v4, { x: C1, y, align: 'right', size: 46, font: 'display', color: INK, at: t4, sfx: false });
     if (a65 !== null) s.text(v65, { x: C2, y, align: 'right', size: 46, font: 'display', color: RED, at: s.time(a65) + i * 0.3, sfx: false });
   });
-  rule(s, { y: 1000, color: SAND, at: -1 });
-  small(s, 'The offer', { y: 1060, size: 40, color: INK, at: -1 });
-  s.text('$11,500', { x: C1, y: 1060, align: 'right', size: 46, font: 'display', color: GREY, at: -1, sfx: false });
-  if (a65 !== null) s.text('$11,500', { x: C2, y: 1060, align: 'right', size: 46, font: 'display', color: GREY, at: -1, sfx: false });
+  rule(s, { y: 1040, color: SAND, at: -1 });
+  small(s, 'The offer', { y: 1100, size: 40, color: INK, at: -1 });
+  s.text('$11,500', { x: C1, y: 1100, align: 'right', size: 46, font: 'display', color: GREY, at: -1, sfx: false });
+  if (a65 !== null) s.text('$11,500', { x: C2, y: 1100, align: 'right', size: 46, font: 'display', color: GREY, at: -1, sfx: false });
 }
 
 export default {
   hook(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Which is worth *more*?', { y: TOP + 80, size: 100, at: -1 });
-    statBlock(s, { y: 600, w: 420, h: 280, color: RED, label: 'Today', value: '$10,000', valueSize: 74, at: 0.3 });
-    statBlock(s, { x: R - 420, y: 600, w: 420, h: 280, color: INK, label: 'In 3 years', value: '$11,500', valueSize: 74, at: '#later' });
-    s.icon('hourglass', { x: CX, y: 1060, size: 160, color: INK, at: 'years' });
+    head(s, 'Money now, or *more later*?', { y: TOP + 80, size: 100, at: -1 });
+    statBlock(s, { y: 640, w: 420, h: 280, color: RED, label: 'Today', value: '$10,000', valueSize: 74, at: 0.3 });
+    statBlock(s, { x: R - 420, y: 640, w: 420, h: 280, color: INK, label: 'In 3 years', value: '$11,500', valueSize: 74, at: '#later' });
+    s.icon('hourglass', { x: CX, y: 1080, size: 160, color: INK, at: '#how' });
   },
 
   savings(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'In savings at *4%*', { y: TOP + 80, size: 100, at: 0 });
+    head(s, 'Waiting pays *4.77%* a year', { y: TOP + 80, size: 88, at: 0 });
     table(s, { a4: '#grow' });
-    rect(s, { x: L, y: 1140, w: 340, h: 100, color: INK, at: '#wait', sfx: 'pop' });
-    small(s, 'Wait', { x: L + 170, y: 1190, size: 56, color: CREAM, align: 'center', at: '#wait' });
+    rect(s, { x: L, y: 1170, w: 340, h: 100, color: INK, at: '#wait', sfx: 'pop' });
+    small(s, 'Wait', { x: L + 170, y: 1220, size: 56, color: CREAM, align: 'center', at: '#wait' });
   },
 
   loan(s) {
     s.camera([]);
     kicker(s, 3, KICK, { at: -1 });
-    head(s, 'Pay down a *6.5%* loan', { y: TOP + 80, size: 96, at: 0 });
+    head(s, 'Pay down a *6.5%* loan', { y: TOP + 80, size: 92, at: 0 });
     table(s, { a65: '#pay' });
-    drawCircle(s, { x: C2 - 110, y: 930, rx: 150, ry: 56, at: s.time('#pay') + 1.4, color: RED });
-    rect(s, { x: R - 400, y: 1140, w: 400, h: 100, color: RED, at: '$12,079', sfx: 'pop' });
-    small(s, 'Take it now', { x: R - 200, y: 1190, size: 52, color: CREAM, align: 'center', at: '$12,079' });
+    drawCircle(s, { x: C2 - 110, y: 970, rx: 150, ry: 56, at: s.time('#pay') + 1.4, color: RED });
+    rect(s, { x: R - 400, y: 1170, w: 400, h: 100, color: RED, at: '#now', sfx: 'pop' });
+    small(s, 'Take it now', { x: R - 200, y: 1220, size: 52, color: CREAM, align: 'center', at: '#now' });
   },
 
-  rule(s) {
-    s.camera([]);
-    kicker(s, 3, KICK, { at: -1 });
-    head(s, 'The offer pays *4.77%* a year.', { y: TOP + 80, size: 92, at: 0 });
-    calcRow(s, 'Savings account', '4%', { y: 640, at: 'waiting', size: 56 });
-    small(s, 'Less than 4.77%: wait', { y: 705, size: 38, color: GREY, at: 'waiting' });
-    rule(s, { y: 760, color: SAND, at: '#beat' });
-    calcRow(s, 'Paying down the loan', '6.5%', { y: 820, at: '#beat', valueColor: RED, size: 56 });
-    small(s, 'More than 4.77%: take it now', { y: 885, size: 38, color: RED, at: '#beat' });
-    serif(s, 'If another use of the money earns more than the offer pays, take the money today.', { x: L, y: 980, size: 48, weight: 600, color: INK, valign: 'top', at: 'now' });
-  },
-
-  book(s) {
-    s.camera([]);
-    inTheBook(s, 3, 'Chapter 1: Why Money Has a Time Value', 'Table 1.4: the offer compared at three rates', { at: 0, extraAt: '#tvm' });
-  },
-
-  end(s) {
-    endBook2(s, 3);
+  cta(s) {
+    ctaBook(s, 3);
   },
 };
