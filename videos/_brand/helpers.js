@@ -28,20 +28,23 @@ const BOOKS = {
 
 // A flat, square rectangle, no shadow. grow: true grows it from the left edge.
 // stroke draws an ink outline (like the bars in the brand examples).
+// grow: 'up' grows it from the bottom edge instead.
 function rect(s, { x, y, w, h, color, at, out, grow = false, dur = 0.45, stroke = null, sw = 4, sfx = null }) {
   s.draw(
-    { at, out, outDur: 0.2, dur, enter: grow ? 'none' : 'fade', box: { x: x + w / 2, y: y + h / 2, w, h } },
+    { at, out, outDur: 0.2, dur: grow === 'up' ? Math.max(dur, 0.7) : dur, enter: grow ? 'none' : 'fade', box: { x: x + w / 2, y: y + h / 2, w, h } },
     (ctx, life) => {
       const p = grow ? s.ease.outQuart(life.p) : 1;
-      const ww = Math.max(1, w * p);
+      const ww = grow === 'up' ? w : Math.max(1, w * p);
+      const hh = grow === 'up' ? Math.max(1, h * p) : h;
+      const yy = grow === 'up' ? y + h - hh : y;
       if (color) {
         ctx.fillStyle = color;
-        ctx.fillRect(x, y, ww, h);
+        ctx.fillRect(x, yy, ww, hh);
       }
       if (stroke) {
         ctx.strokeStyle = stroke;
         ctx.lineWidth = sw;
-        ctx.strokeRect(x + sw / 2, y + sw / 2, ww - sw, h - sw);
+        ctx.strokeRect(x + sw / 2, yy + sw / 2, ww - sw, hh - sw);
       }
     },
   );

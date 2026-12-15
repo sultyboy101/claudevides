@@ -55,7 +55,7 @@ def build(slug: str) -> None:
     (proj / "scenes.js").write_text(head + helpers + "\n" + body)
     gi = proj / ".gitignore"
     if not gi.exists():
-        gi.write_text("build/\nout/\n.env\nhistory/private/\nhistory/locks/\n")
+        gi.write_text("build/\nout/\nassets/\n.env\nhistory/private/\nhistory/locks/\n")
     print(f"built {slug}")
 
 
